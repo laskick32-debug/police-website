@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>METRY TOWN - POLICE DEPARTMENT</title>
+<meta property="og:title" content="Metry Town Police Department">
+<meta property="og:description" content="Metry Town PD - FiveM Police Department Website">
+<meta property="og:image" content="assets/LOGO_PNG.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Metry Town Police Department">
+<meta name="twitter:description" content="Metry Town PD - FiveM Police Department Website">
+<meta name="twitter:image" content="assets/LOGO_PNG.png">
+<link rel="icon" type="image/png" href="assets/LOGO_PNG.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Cairo:wght@300;400;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#060a13;--bg2:#0b1120;--card:#0d1321;--card2:#111827;--card3:#151d2e;
+--border:rgba(56,97,150,.18);--border2:rgba(56,150,255,.25);
+--accent:#38bdf8;--accent2:#0284c7;--accent3:#0c4a6e;
+--gold:#fbbf24;--gold2:#f59e0b;--gold3:#b45309;
+--text:#f1f5f9;--text2:#94a3b8;--text3:#475569;
+--danger:#f87171;--success:#4ade80;--warn:#fb923c;
+--glow:0 8px 32px rgba(56,189,248,.12);
+--glow2:0 0 80px rgba(56,189,248,.06);
+--glass:rgba(13,19,33,.7);
+--gradient:linear-gradient(135deg,#38bdf8,#0ea5e9,#0284c7);
+--gradient2:linear-gradient(135deg,#fbbf24,#f59e0b,#d97706);
+--gradient3:linear-gradient(135deg,#38bdf8 0%,#818cf8 50%,#a78bfa 100%);
+}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--accent3);border-radius:4px}
+
+.bg-grid{position:fixed;inset:0;background-image:
+linear-gradient(rgba(56,189,248,.02) 1px,transparent 1px),
+linear-gradient(90deg,rgba(56,189,248,.02) 1px,transparent 1px);
+background-size:80px 80px;z-index:0;pointer-events:none}
+.bg-glow{position:fixed;inset:0;background:
+radial-gradient(ellipse at 50% -20%,rgba(56,189,248,.1) 0%,transparent 60%),
+radial-gradient(ellipse at -20% 50%,rgba(14,165,233,.06) 0%,transparent 50%),
+radial-gradient(ellipse at 100% 80%,rgba(12,74,110,.08) 0%,transparent 50%);
+z-index:0;pointer-events:none}
+
+.navbar{position:fixed;top:0;left:0;right:0;height:72px;background:rgba(6,10,19,.85);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;z-index:1000}
+.nav-brand{display:flex;align-items:center;gap:14px}
+.nav-badge{width:44px;height:44px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(56,189,248,.25);animation:logoPulse 3s ease-in-out infinite;border:2px solid rgba(56,189,248,.25);background:var(--bg2)}
+.nav-badge img{width:100%;height:100%;object-fit:cover}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 20px rgba(56,189,248,.25)}50%{box-shadow:0 0 40px rgba(56,189,248,.5)}}
+@keyframes shieldGlow{0%,100%{filter:drop-shadow(0 0 12px rgba(56,189,248,.25))}50%{filter:drop-shadow(0 0 28px rgba(56,189,248,.5))}}
+.hero-logo{width:180px;height:180px;margin:0 auto 30px;animation:shieldGlow 3s ease-in-out infinite}
+.hero-logo img{width:100%;height:100%;object-fit:contain}
+.hero-banner{width:100%;max-width:900px;margin:50px auto;padding:3px;background:var(--gradient3);border-radius:20px;animation:bannerGlow 3s ease-in-out infinite}
+.hero-banner-inner{border-radius:18px;overflow:hidden;background:var(--bg)}
+.hero-banner img{width:100%;height:auto;display:block;border-radius:18px}
+@keyframes bannerGlow{0%,100%{box-shadow:0 0 20px rgba(56,189,248,.1)}50%{box-shadow:0 0 50px rgba(56,189,248,.3)}}
+.section-img{width:100%;max-width:400px;margin:0 auto;display:block;opacity:.85}
+.nav-title{font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;letter-spacing:3px}
+.nav-sub{font-size:.6rem;color:var(--accent);font-family:'Rajdhani',sans-serif;letter-spacing:4px;text-transform:uppercase}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:var(--text2);text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:700;transition:.3s;cursor:pointer;font-family:'Rajdhani',sans-serif;letter-spacing:.8px;text-transform:uppercase;position:relative}
+.nav-links a:hover{color:#fff;background:rgba(56,189,248,.06)}
+.nav-links a.active{color:var(--accent);background:rgba(56,189,248,.1)}
+.nav-links a.active::after{content:'';position:absolute;bottom:0;left:25%;right:25%;height:2px;background:var(--accent);border-radius:2px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-user-info{text-align:right}
+.nav-user-name{font-size:.85rem;font-weight:700;color:#fff}
+.nav-user-rank{font-size:.7rem;color:var(--accent);font-family:'Rajdhani',sans-serif}
+.nav-avatar{width:40px;height:40px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;border:2px solid rgba(56,189,248,.25)}
+
+.main{margin-top:72px;min-height:calc(100vh - 72px);position:relative;z-index:1}
+
+.btn{padding:10px 24px;border:none;border-radius:8px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:1px;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:.3s}
+.btn:hover::after{opacity:1}
+.btn-glow{background:var(--gradient);color:#fff;box-shadow:0 4px 24px rgba(56,189,248,.3)}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.4)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:rgba(56,189,248,.05)}
+.btn-danger{background:linear-gradient(135deg,#f87171,#dc2626);color:#fff}
+.btn-success{background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff}
+.btn-warn{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff}
+.btn-sm{padding:6px 14px;font-size:.72rem}
+.btn-lg{padding:14px 40px;font-size:1rem}
+
+.hero{position:relative;padding:120px 40px 70px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2338bdf8' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.15);padding:8px 28px;border-radius:30px;font-size:.8rem;color:var(--accent);margin-bottom:30px;font-family:'Rajdhani',sans-serif;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:3.5rem;font-weight:900;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,#38bdf8 50%,#fbbf24 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;letter-spacing:4px}
+.hero h1 .police-text{display:block;font-size:1.2rem;letter-spacing:10px;color:var(--accent);-webkit-text-fill-color:var(--accent);margin-top:10px}
+.hero-desc{font-size:1.1rem;color:var(--text2);max-width:650px;margin:0 auto 44px;line-height:1.9}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-badge-img{display:block;margin:0 auto 40px;max-width:300px;filter:drop-shadow(0 0 30px rgba(56,189,248,.25))}
+
+.stat-item{text-align:center}
+.stat-number{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;color:var(--gold);text-shadow:0 0 24px rgba(251,191,36,.25)}
+.stat-label{font-size:.75rem;color:var(--text3);margin-top:4px;font-family:'Rajdhani',sans-serif;letter-spacing:2px;text-transform:uppercase}
+
+.section{padding:60px 40px;max-width:1300px;margin:0 auto}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.section-title{font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:2px;position:relative;padding-right:20px}
+.section-title::before{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--gradient);border-radius:2px}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:.4s;position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient3);opacity:0;transition:.4s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(56,189,248,.03),transparent 70%);opacity:0;transition:.4s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:0 12px 40px rgba(56,189,248,.12)}
+.card:hover::before{opacity:1}
+.card:hover::after{opacity:1}
+.card-icon{width:52px;height:52px;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px}
+.card h3{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:8px;color:#fff;text-transform:uppercase;letter-spacing:1px}
+.card p{color:var(--text2);font-size:.85rem;line-height:1.7}
+
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{padding:14px 20px;text-align:right;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;background:rgba(56,189,248,.03);border-bottom:1px solid var(--border)}
+td{padding:14px 20px;font-size:.88rem;border-bottom:1px solid var(--border)}
+tr:hover td{background:rgba(56,189,248,.02)}
+
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:8px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.82rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px}
+.form-input{width:100%;padding:12px 16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Cairo',sans-serif;font-size:.9rem;transition:.3s}
+.form-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.08)}
+select.form-input{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center}
+select.form-input option{background:var(--card2);color:var(--text);padding:10px}
+select{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+textarea.form-input{resize:vertical;min-height:100px}
+
+.auth-page{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 72px);padding:20px}
+.auth-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:44px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.auth-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient3)}
+.auth-box h2{font-family:'Orbitron',sans-serif;font-size:1.1rem;text-align:center;margin-bottom:8px;color:#fff;letter-spacing:3px}
+.auth-box .sub{text-align:center;color:var(--text3);margin-bottom:30px;font-size:.85rem}
+.auth-divider{display:flex;align-items:center;gap:16px;margin:24px 0;color:var(--text3);font-size:.8rem}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-link{text-align:center;margin-top:20px;font-size:.85rem;color:var(--text3)}
+.auth-link a{color:var(--accent);font-weight:700;cursor:pointer}
+
+.rank-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:20px;font-size:.72rem;font-weight:700;font-family:'Rajdhani',sans-serif;letter-spacing:.5px}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 14px;border-radius:20px;font-size:.72rem;font-weight:700;font-family:'Rajdhani',sans-serif}
+.s-active{background:rgba(74,222,128,.1);color:var(--success)}
+.s-pending{background:rgba(251,146,60,.1);color:var(--warn)}
+.s-rejected{background:rgba(248,113,113,.1);color:var(--danger)}
+
+.tabs{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:12px;margin-bottom:24px;overflow-x:auto;border:1px solid var(--border)}
+.tab{padding:10px 22px;border-radius:8px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.78rem;cursor:pointer;transition:.3s;color:var(--text3);white-space:nowrap;border:none;background:none;text-transform:uppercase;letter-spacing:1px}
+.tab:hover{color:var(--text)}
+.tab.active{background:rgba(56,189,248,.1);color:var(--accent)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:2000;padding:20px}
+#approveModal.modal-overlay{display:none}
+#approveModal.modal-overlay.active{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.5);position:relative;overflow-x:hidden}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient3)}
+.modal h2{font-family:'Orbitron',sans-serif;font-size:1rem;margin-bottom:24px;color:#fff;letter-spacing:2px}
+.modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:28px}
+
+.layout{display:flex;min-height:calc(100vh - 72px)}
+.sidebar{width:260px;background:rgba(11,17,32,.6);border-left:1px solid var(--border);padding:24px 0;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto;backdrop-filter:blur(16px)}
+.sidebar-label{font-family:'Rajdhani',sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:2.5px;color:var(--text3);padding:0 24px;margin-bottom:12px}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:12px 24px;color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:600;transition:.3s;cursor:pointer;border-right:2px solid transparent}
+.sidebar-link:hover{color:#fff;background:rgba(56,189,248,.04)}
+.sidebar-link.active{color:var(--accent);background:rgba(56,189,248,.06);border-right-color:var(--accent)}
+.layout-main{flex:1;padding:32px;max-width:calc(100% - 260px)}
+
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-bottom:30px}
+.dash-stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.dash-stat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient);opacity:0;transition:.3s}
+.dash-stat:hover::after{opacity:1}
+.dash-stat .ds-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:14px}
+.dash-stat .ds-val{font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:900}
+.dash-stat .ds-label{font-size:.72rem;color:var(--text3);font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1.5px}
+
+.rank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.rank-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;transition:.4s;position:relative;overflow:hidden}
+.rank-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient);opacity:0;transition:.4s}
+.rank-card:hover{border-color:var(--border2);box-shadow:var(--glow);transform:translateY(-4px)}
+.rank-card:hover::before{opacity:1}
+.rank-card .rc-icon{font-size:2.2rem;margin-bottom:10px}
+.rank-card h4{font-family:'Rajdhani',sans-serif;font-size:1rem;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+.rank-card .rc-info{font-size:.72rem;color:var(--text3);margin-bottom:14px}
+.perm-list{text-align:right;list-style:none}
+.perm-list li{padding:5px 0;font-size:.78rem;color:var(--text3);border-bottom:1px solid var(--border)}
+.perm-list li:last-child{border:none}
+.perm-list li::before{content:'\2713 ';color:var(--success);font-weight:700}
+.perm-list li.no::before{content:'\2717 ';color:var(--danger)}
+
+.app-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:12px}
+.app-card-top{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px}
+.app-card-body{margin-top:12px;padding:12px;background:rgba(255,255,255,.02);border-radius:10px}
+.app-card-label{font-size:.78rem;color:var(--text3);margin-bottom:4px;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px}
+
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card2);border:1px solid var(--border);padding:14px 28px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.4);z-index:3000;transition:transform .4s;font-weight:600;font-size:.88rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:var(--success);color:var(--success)}
+.toast.err{border-color:var(--danger);color:var(--danger)}
+
+.law-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:10px;display:flex;align-items:start;gap:16px;transition:.3s}
+.law-item:hover{border-color:var(--border2);transform:translateX(-4px)}
+.law-num{width:36px;height:36px;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--accent);flex-shrink:0;font-weight:700}
+.law-body h4{font-size:.95rem;margin-bottom:4px;color:#fff}
+.law-body p{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+.empty{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty .e-icon{font-size:3rem;margin-bottom:16px;opacity:.3}
+
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;flex-shrink:0}
+.action-btns{display:flex;gap:6px}
+
+.lang-switch{display:flex;gap:2px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:2px}
+.lang-btn{padding:6px 14px;border:none;border-radius:6px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.78rem;cursor:pointer;transition:.3s;text-transform:uppercase;letter-spacing:1px;background:transparent;color:var(--text3)}
+.lang-btn.active{background:rgba(56,189,248,.12);color:var(--accent)}
+.lang-btn:hover{color:var(--text)}
+
+.form-radio{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.form-radio label{display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:.3s;font-size:.85rem}
+.form-radio label:hover{border-color:var(--accent)}
+.form-radio input[type="radio"]:checked+span{color:var(--accent)}
+.form-radio label:has(input:checked){border-color:var(--accent);background:rgba(56,189,248,.06)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease forwards}
+
+@media(max-width:768px){.sidebar{display:none}.layout-main{max-width:100%}.hero h1{font-size:2rem}.nav-links{display:none}.hero{padding:80px 20px 50px}.cards-grid{grid-template-columns:1fr}.section{padding:30px 16px}.navbar{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div id="toast" class="toast"></div>
+<script>
+document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+</script>
+
+<nav class="navbar">
+<div class="nav-brand">
+<div class="nav-badge"><img src="assets/LOGO_PNG.png" alt="MT Police"></div>
+<div>
+<div class="nav-title">METRY TOWN</div>
+<div class="nav-sub">Police Department</div>
+</div>
+</div>
+<ul class="nav-links" id="navLinks"></ul>
+<div style="display:flex;align-items:center;gap:16px">
+<div id="notifBell" style="position:relative;cursor:pointer;display:none" onclick="go('notifs')">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text2)" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+<span id="notifBadge" style="position:absolute;top:-6px;right:-6px;background:#ef5350;color:#fff;font-size:.6rem;font-weight:700;border-radius:50%;min-width:16px;height:16px;display:none;align-items:center;justify-content:center;padding:0 4px">0</span>
+</div>
+<div class="lang-switch"><button class="lang-btn active" id="langAR" onclick="setLang('ar')">AR</button><button class="lang-btn" id="langEN" onclick="setLang('en')">EN</button></div>
+<div class="nav-right" id="navRight"></div>
+</div>
+</nav>
+
+<div class="main" id="main"></div>
+<div id="modal"></div>
+<div id="approveModal" class="modal-overlay" onclick="if(event.target===this)closeModal('approveModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h2 id="approveModalBody"></h2>
+  </div>
+</div>
+
+<script>
+let lang='ar';
+const TR={
+  ar:{
+    home:'\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',laws:'\u0627\u0644\u0642\u0648\u0627\u0646\u064a\u0646',apply:'\u0627\u0644\u062a\u0642\u062f\u064a\u0645',news:'\u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062a',members:'\u0627\u0644\u0623\u0639\u0636\u0627\u0621',admin:'\u0627\u0644\u0625\u062f\u0627\u0631\u0629',login:'\u062f\u062e\u0648\u0644',register:'\u062a\u0633\u062c\u064a\u0644',logout:'\u062e\u0631\u0648\u062c',
+    heroTitle:'METRY TOWN',heroSub:'POLICE DEPARTMENT',heroDesc:'\u0645\u062f\u064a\u0631\u0629 \u0645\u062f\u0646\u0629 \u0645\u062a\u0643\u0627\u0645\u0644\u0629 \u0641\u064a\u0647\u0627 \u0627\u0644\u0645\u0631\u062d\u0628 \u0648\u0627\u0644\u0639\u0645\u0644 \u0648\u0627\u0644\u0644\u062d\u0638\u0627\u062a \u0627\u0644\u064a\u062a\u064a \u0644\u0627 \u062a\u0646\u0633\u0627\u0621.',
+    applyNow:'\u0642\u062f\u0651\u0645 \u0627\u0644\u0622\u0646',registerBtn:'\u0633\u062c\u0651\u0644',guestBtn:'\u062f\u062e\u0648\u0644 \u0643\u0632\u0627\u0626\u0631',fullAccess:'\u0648\u0635\u0648\u0644 \u0643\u0627\u0645\u0644',
+    ranks:'\u0631\u062a\u0628\u0629',applications:'\u0637\u0644\u0628\u0627\u062a',activeLaws:'\u0642\u0648\u0627\u0646\u064a\u0646',members2:'\u0623\u0639\u0636\u0627\u0621',
+    deptTitle:'\u0627\u0644\u0623\u0642\u0633\u0627\u0645',lawsTitle:'\u0627\u0644\u0642\u0648\u0627\u0646\u064a\u0646 \u0648\u0627\u0644\u0623\u0646\u0638\u0627\u0645',lawsDesc:'\u0627\u0637\u0644\u0639 \u0639\u0644\u0649 \u062c\u0645\u064a\u0639 \u0627\u0644\u0642\u0648\u0627\u0646\u064a\u0646.',appsTitle:'\u062a\u0642\u062f\u064a\u0645 \u0644\u0644\u0627\u0646\u0636\u0645\u0627\u0645',appsDesc:'\u0642\u062f\u0651\u0645 \u0637\u0644\u0628\u0643 \u0644\u0644\u0627\u0646\u0636\u0645\u0627\u0645.',newsTitle:'\u0627\u0644\u0625\u0639\u0644\u0627\u0646\u0627\u062a',newsDesc:'\u062a\u0627\u0628\u0639 \u0622\u062e\u0631 \u0627\u0644\u0623\u062e\u0628\u0627\u0631.',membersTitle:'\u0623\u0639\u0636\u0627\u0621 \u0627\u0644\u0641\u0631\u064a\u0642',membersDesc:'\u062a\u0639\u0631\u0641 \u0639\u0644\u0649 \u0623\u0639\u0636\u0627\u0621 \u0627\u0644\u0641\u0631\u064a\u0642.',
+    loginTitle:'\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644',loginSub:'\u0627\u062f\u062e\u0644 \u0628\u064a\u0627\u0646\u0627\u062a\u0643',email:'\u0627\u0644\u0628\u0631\u064a\u062f',password:'\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631',noAccount:'\u0644\u064a\u0633 \u0644\u062f\u064a\u0643 \u062d\u0633\u0627\u0628\u061f',
+    regTitle:'\u062a\u0633\u062c\u064a\u0644 \u062d\u0633\u0627\u0628 \u062c\u062f\u064a\u062f',fullName:'\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644',discord:'\u0627\u064a\u062f\u064a \u0627\u0644\u062f\u0633\u0643\u0648\u0631\u062f',callSign:'\u0643\u0648\u062f \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645',hasAccount:'\u0644\u062f\u064a\u0643 \u062d\u0633\u0627\u0628\u061f',
+    applyTitle:'\u062a\u0642\u062f\u064a\u0645 \u0644\u0644\u0627\u0646\u0636\u0645\u0627\u0645',yourApps:'\u0637\u0644\u0628\u0627\u062a\u0643',awaitApproval:'\u0641\u064a \u0627\u0646\u062a\u0638\u0627\u0631 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629',awaitDesc:'\u062d\u0633\u0627\u0628\u0643 \u064a\u062d\u062a\u0627\u062c \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u0625\u062f\u0627\u0631\u0629.',
+    name:'\u0627\u0644\u0627\u0633\u0645',age:'\u0627\u0644\u0639\u0645\u0631',rpName:'\u0627\u0644\u0627\u0633\u0645 RP',rpAge:'\u0627\u0644\u0639\u0645\u0631 RP',experience:'\u0627\u0644\u062e\u0628\u0631\u0629',charDesc:'\u0634\u0631\u062d \u0639\u0646 \u0634\u062e\u0635\u064a\u062a\u0643',    submit:'تقديم الطلب',
+    pending:'\u0645\u0639\u0644\u0642',approved:'\u0645\u0642\u0628\u0648\u0644',rejected:'\u0645\u0631\u0641\u0648\u0636',active:'\u0646\u0634\u0637',
+    add:'\u0625\u0636\u0627\u0641\u0629',edit:'\u062a\u0639\u062f\u064a\u0644',delete:'\u062d\u0630\u0641',save:'\u062d\u0641\u0638',cancel:'\u0625\u0644\u063a\u0627\u0621',search:'\u0628\u062d\u062b...',
+    adminPanel:'\u0644\u0648\u062d\u0629 \u0627\u0644\u0625\u062f\u0627\u0631\u0629',overview:'\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629',questions:'\u0627\u0644\u0623\u0633\u0626\u0644\u0629',
+    selectDept:'\u0627\u062e\u062a\u0631 \u0627\u0644\u0642\u0633\u0645...',required:'\u0645\u0637\u0644\u0648\u0628',optional:'\u0627\u062e\u062a\u064a\u0627\u0631\u064a',
+    errLogin:'\u0628\u064a\u0627\u0646\u0627\u062a \u062e\u0637\u0623',welcome:'\u0645\u0631\u062d\u0628\u0627\u064b',loggedOut:'\u062a\u0645 \u0627\u0644\u062e\u0631\u0648\u062c',
+    addQuestion:'\u0625\u0636\u0627\u0641\u0629 \u0633\u0624\u0627\u0644',questionText:'\u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644',questionType:'\u0646\u0648\u0639 \u0627\u0644\u0633\u0624\u0627\u0644',choice:'\u0627\u062e\u062a\u064a\u0627\u0631\u0627\u062a',essay:'\u0645\u0642\u0627\u0644\u064a\u0629',options:'\u0627\u0644\u062e\u064a\u0627\u0631\u0627\u062a',addOption:'\u0625\u0636\u0627\u0641\u0629 \u062e\u064a\u0627\u0631',remove:'\u062d\u0630\u0641',questionAdded:'\u062a\u0645\u062a \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0633\u0624\u0627\u0644',questionSaved:'\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u0633\u0624\u0627\u0644',questionDeleted:'\u062a\u0645 \u062d\u0630\u0641 \u0627\u0644\u0633\u0624\u0627\u0644',
+    uniforms:'\u0627\u0644\u0623\u0632\u064a\u0627\u0621',uniformTitle:'\u0627\u0632\u064a\u0627\u0621 \u0627\u0644\u0631\u062a\u0628\u0629',uniformDesc:'\u0631\u0633\u0648\u0645 \u0627\u0644\u0644\u0628\u0633 \u0644\u0643\u0644 \u0631\u062a\u0628\u0629',uniformSaved:'\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a',addUniform:'\u0625\u0636\u0627\u0641\u0629 \u0644\u0628\u0633',editUniform:'\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0644\u0628\u0633',uniformDeleted:'\u062a\u0645 \u062d\u0630\u0641 \u0627\u0644\u0644\u0628\u0633',
+    scarf:'Scarf & Chains',jackets:'Jackets',shirts:'Shirts',bodyArmor:'Body Armor',bags:'Bags & Parachute',hands:'Hands',legs:'Legs',shoes:'Shoes',decals:'Decals',hdSetting:'HD Setting',
+    protocols:'البروتوكولات',protocolTitle:'بروتوكولات الاتصال',protocolDesc:'أكواد الاتصال والبلاغات',arabic:'الترجمة',english:'النطق',example:'مثال',dispatch:'البلاغ',
+    myApps:'طلباتي',newApp:'طلب جديد',appStatus:'حالة الطلب',appDate:'تاريخ الطلب',tellAbout:'أخبرنا عن نفسك',tellAboutDesc:'اكتب نبذة مختصرة عنك',next:'التالي',back:'رجوع',promoteTo:'ترقية إلى',chooseRank:'اختر الرتبة',promoted:'تمت الترقية',
+    submitNow:'قدم الآن',allApps:'جميع الطلبات',noApps:'لا توجد طلبات بعد',appSubmitted:'تم تقديم الطلب بنجاح',viewApps:'عرض الطلبات',catAll:'الكل',catGeneral:'عام',catTraffic:'مرور',catSecurity:'أمن',catProtocol:'بروتوكول',catProfessional:'مهني',category:'القسم',selectCategory:'اختر القسم',
+    notifications:'الإشعارات',noNotifs:'لا توجد إشعارات',notifAccepted:'تم قبول طلبك',notifRejected:'تم رفض طلبك',notifPromoted:'تم ترقيتك إلى',markRead:'مقروء',unread:'غير مقروء',clearAll:'مسح الكل',
+    appClosed:'التقديم مغلق',appClosedDesc:'التقديم مغلق الى اشعار اخر',openApps:'فتح التقديم',closeApps:'قفل التقديم',responsibilities:'المسؤوليات',manageLaws:'إدارة القوانين',manageApps:'إدارة التقديم',manageUniforms:'إدارة الأزياء',manageNews:'إدارة الأخبار',manageMembers:'إدارة الأعضاء',manageSettings:'إدارة الإعدادات',promoteMembers:'ترقية الأعضاء',accessDashboard:'الدخول للوحة التحكم',
+    reports:'التقارير',submitReport:'تقديم تقرير',reportTitle:'عنوان التقرير',reportDetails:'تفاصيل التقرير',reportImage:'صورة التقرير',reportPersons:'الأشخاص المشاركين',reportDate:'تاريخ التقرير',reportBy:'قدمه',reportStatus:'حالة التقرير',noReports:'لا توجد تقارير',reportSubmitted:'تم تقديم التقرير بنجاح',
+    vehicles:'المركبات',vehicleName:'اسم المركبة',vehicleImage:'صورة المركبة',vehicleRanks:'الرتب المسموحة',noVehicles:'لا توجد مركبات',addVehicle:'إضافة مركبة',editVehicle:'تعديل المركبة',vehicleSaved:'تم حفظ المركبة',vehicleDeleted:'تم حذف المركبة',manageVehicles:'إدارة المركبات'
+  },
+  en:{
+    home:'Home',laws:'Laws',apply:'Apply',news:'News',members:'Members',admin:'Admin',login:'Login',register:'Register',logout:'Logout',
+    heroTitle:'METRY TOWN',heroSub:'POLICE DEPARTMENT',heroDesc:'A unique FiveM community where fun, action, and unforgettable moments come together.',
+    applyNow:'Apply Now',registerBtn:'Register',guestBtn:'Guest Access',fullAccess:'Full Access',
+    ranks:'Ranks',applications:'Applications',activeLaws:'Active Laws',members2:'Members',
+    deptTitle:'Departments',lawsTitle:'Laws & Regulations',lawsDesc:'Review all department laws and regulations.',appsTitle:'Apply to Join',appsDesc:'Submit your application to join.',newsTitle:'News & Announcements',newsDesc:'Follow the latest news.',membersTitle:'Team Members',membersDesc:'Meet the officers.',
+    loginTitle:'POLICE LOGIN',loginSub:'Enter your credentials',email:'Email',password:'Password',noAccount:'No account?',
+    regTitle:'CREATE ACCOUNT',fullName:'Full Name',discord:'Discord ID',callSign:'Call Sign',hasAccount:'Have account?',
+    applyTitle:'Apply to Join',yourApps:'Your Applications',awaitApproval:'Awaiting Approval',awaitDesc:'Your account needs admin approval first.',
+    name:'Name',age:'Age',rpName:'RP Name',rpAge:'RP Age',experience:'Experience',charDesc:'Character Description',submit:'Submit Application',
+    pending:'Pending',approved:'Approved',rejected:'Rejected',active:'Active',
+    add:'Add',edit:'Edit',delete:'Delete',save:'Save',cancel:'Cancel',search:'Search...',
+    adminPanel:'Admin Panel',overview:'Overview',questions:'Questions',
+    selectDept:'Select Department...',required:'Required',optional:'Optional',
+    errLogin:'Invalid credentials',welcome:'Welcome',loggedOut:'Logged out',
+    addQuestion:'Add Question',questionText:'Question Text',questionType:'Question Type',choice:'Choice',essay:'Essay',options:'Options',addOption:'Add Option',remove:'Remove',questionAdded:'Question added',questionSaved:'Question saved',questionDeleted:'Question deleted',loginRequired:'Login Required',loginToAccess:'Please login to access this section',
+    uniforms:'Uniforms',uniformTitle:'Rank Uniform',uniformDesc:'Uniform settings for each rank',uniformSaved:'Uniform saved',addUniform:'Add Uniform',editUniform:'Edit Uniform',uniformDeleted:'Uniform deleted',
+    scarf:'Scarf & Chains',jackets:'Jackets',shirts:'Shirts',bodyArmor:'Body Armor',bags:'Bags & Parachute',hands:'Hands',legs:'Legs',shoes:'Shoes',decals:'Decals',hdSetting:'HD Setting',
+    protocols:'Protocols',protocolTitle:'Communication Protocols',protocolDesc:'Dispatch codes and protocols',arabic:'Arabic',english:'English',example:'Example',dispatch:'Dispatch',
+    myApps:'My Applications',newApp:'New Application',appStatus:'Status',appDate:'Date',tellAbout:'Tell Us About Yourself',tellAboutDesc:'Write a brief introduction about yourself',next:'Next',back:'Back',promoteTo:'Promote To',chooseRank:'Choose Rank',promoted:'Promoted',
+    submitNow:'Submit Now',allApps:'All Applications',noApps:'No applications yet',appSubmitted:'Application submitted successfully',viewApps:'View Applications',catAll:'All',catGeneral:'General',catTraffic:'Traffic',catSecurity:'Security',catProtocol:'Protocol',catProfessional:'Professional',category:'Category',selectCategory:'Select Category',
+    notifications:'Notifications',noNotifs:'No notifications',notifAccepted:'Your application was accepted',notifRejected:'Your application was rejected',notifPromoted:'You were promoted to',markRead:'Read',unread:'Unread',clearAll:'Clear All',
+    appClosed:'Applications Closed',appClosedDesc:'Applications are closed until further notice',openApps:'Open Applications',closeApps:'Close Applications',responsibilities:'Responsibilities',manageLaws:'Manage Laws',manageApps:'Manage Applications',manageUniforms:'Manage Uniforms',manageNews:'Manage News',manageMembers:'Manage Members',manageSettings:'Manage Settings',promoteMembers:'Promote Members',accessDashboard:'Access Dashboard',
+    reports:'Reports',submitReport:'Submit Report',reportTitle:'Report Title',reportDetails:'Report Details',reportImage:'Report Image',reportPersons:'Persons Involved',reportDate:'Date',reportBy:'Submitted By',reportStatus:'Status',noReports:'No reports yet',reportSubmitted:'Report submitted successfully',
+    vehicles:'Vehicles',vehicleName:'Vehicle Name',vehicleImage:'Vehicle Image',vehicleRanks:'Allowed Ranks',noVehicles:'No vehicles yet',addVehicle:'Add Vehicle',editVehicle:'Edit Vehicle',vehicleSaved:'Vehicle saved',vehicleDeleted:'Vehicle deleted',manageVehicles:'Manage Vehicles'
+  }
+};
+function t(k){return TR[lang][k]||k}
+
+const D={
+  g(k){try{const v=localStorage.getItem('mt_'+k);return v?JSON.parse(v):null}catch(e){localStorage.removeItem('mt_'+k);return null}},
+  s(k,v){try{localStorage.setItem('mt_'+k,JSON.stringify(v));return true}catch(e){toast(lang==='ar'?'الذاكرة ممتلئة - احذف بعض البيانات':'Storage full - delete some data','err');return false}},
+  init(){
+    if(!this.g('users'))this.s('users',[{id:'admin',name:'Admin',email:'hmaea36@gmail.com',discord:'admin#0001',callSign:'ADMIN-01',rank:'chief',pass:'admin123',guest:false,status:'ok',date:'2024-01-01',perms:['all']}]);
+    if(!this.g('laws'))this.s('laws',[
+      {id:1,t:'General Order',d:'All personnel must maintain professional conduct at all times.',cat:'General'},
+      {id:2,t:'Traffic Regulations',d:'All vehicles must comply with traffic laws.',cat:'Traffic'},
+      {id:3,t:'Life Protection',d:'Protecting citizens lives is the top priority.',cat:'Security'},
+      {id:4,t:'Violation Protocol',d:'All violations must be documented officially.',cat:'Protocol'},
+      {id:5,t:'Confidentiality',d:'Access to classified information is strictly prohibited.',cat:'Professional'}
+    ]);
+    if(!this.g('lawCats'))this.s('lawCats',[{id:'general',ar:'عام',en:'General'},{id:'traffic',ar:'مرور',en:'Traffic'},{id:'security',ar:'أمن',en:'Security'},{id:'protocol',ar:'بروتوكول',en:'Protocol'},{id:'professional',ar:'مهني',en:'Professional'}]);
+    if(!this.g('apps'))this.s('apps',[]);
+    if(!this.g('logs'))this.s('logs',[]);
+    if(!this.g('anns'))this.s('anns',[{id:1,t:'Welcome to Metry Town PD',d:'Welcome all new members.',date:'2024-01-15',by:'Admin'}]);
+    const defaultRanks=[
+      {id:'commissioner',name:'Police Commissioner',lv:1,color:'#ffd54f',sec:['all'],perms:['all']},
+      {id:'chief_dept',name:'Chief of Department',lv:2,color:'#e6b800',sec:['all'],perms:['all']},
+      {id:'chief',name:'Chief of Police',lv:3,color:'#ff8f00',sec:['all'],perms:['all']},
+      {id:'deputy_chief',name:'Deputy Chief of Police',lv:4,color:'#e65100',sec:['all'],perms:['all']},
+      {id:'commander',name:'Police Commander',lv:5,color:'#ce93d8',sec:['all'],perms:['manage_users','manage_apps','manage_anns','promote','dashboard','manage_laws']},
+      {id:'colonel',name:'Colonel',lv:6,color:'#ab47bc',sec:['all'],perms:['manage_users','manage_apps','promote','dashboard']},
+      {id:'major',name:'Major',lv:7,color:'#7e57c2',sec:['laws','apps','members','announcements'],perms:['manage_apps','promote','dashboard']},
+      {id:'captain',name:'Captain',lv:8,color:'#5c6bc0',sec:['laws','apps','members','announcements'],perms:['manage_apps','promote','dashboard']},
+      {id:'first_lt',name:'First Lieutenant',lv:9,color:'#42a5f5',sec:['laws','apps','announcements'],perms:['manage_apps','dashboard']},
+      {id:'lieutenant',name:'Lieutenant',lv:10,color:'#26c6da',sec:['laws','apps','announcements'],perms:['dashboard']},
+      {id:'watch_cmd',name:'Watch Commander',lv:11,color:'#00acc1',sec:['laws','announcements'],perms:['dashboard']},
+      {id:'staff_sgt',name:'Staff Sergeant',lv:12,color:'#66bb6a',sec:['laws','announcements'],perms:['dashboard']},
+      {id:'first_sgt',name:'First Sergeant',lv:13,color:'#9ccc65',sec:['laws','announcements'],perms:[]},
+      {id:'sergeant',name:'Sergeant',lv:14,color:'#d4e157',sec:['laws','announcements'],perms:[]},
+      {id:'sr_lead',name:'Senior Lead Officer',lv:15,color:'#c0ca33',sec:['laws','announcements'],perms:[]},
+      {id:'sr_officer',name:'Senior Officer',lv:16,color:'#aed581',sec:['laws','announcements'],perms:[]},
+      {id:'officer3',name:'Officer III',lv:17,color:'#81c784',sec:['laws'],perms:[]},
+      {id:'officer2',name:'Officer II',lv:18,color:'#4db6ac',sec:['laws'],perms:[]},
+      {id:'officer1',name:'Officer I',lv:19,color:'#4dd0e1',sec:['laws'],perms:[]},
+      {id:'cadet',name:'Cadet',lv:20,color:'#90a4ae',sec:['laws'],perms:[]},
+      {id:'pending',name:'Pending',lv:99,color:'#546e7a',sec:[],perms:[]}
+    ];
+    const existingRanks=this.g('ranks')||[];
+    const merged=[...defaultRanks];
+    existingRanks.forEach(er=>{if(!merged.find(r=>r.id===er.id))merged.push(er)});
+    this.s('ranks',merged);
+    merged.forEach(r=>{if(r.id!=='pending'&&!r.perms.includes('all')){const def=defaultRanks.find(d=>d.id===r.id);if(def){r.name=def.name;r.lv=def.lv;r.color=def.color}}});
+    this.s('ranks',merged);
+    if(!this.g('protocols'))this.s('protocols',[
+      {id:1,code:'Code 0',arCode:'كود زيرو',ar:'عموم الوحدات تتوجه للحالة (استنفار أمني)',example:'(Dispatch) : لاست (Robbery) كود تو بأسرع وقت'},
+      {id:2,code:'Code 1',arCode:'كود ون',ar:'إطفاء السفتي',example:'فروم (Badge Number) تو (Badge Number) كود ثري'},
+      {id:3,code:'Code 2',arCode:'كود تو',ar:'السفتي شغال',example:'فروم (Badge Number) تو (Dispatch) لاست (Robbery) كود تو'},
+      {id:4,code:'Code 3',arCode:'كود ثري',ar:'السفتي والونان شغال',example:'فروم (Badge Number) تو (Dispatch) لاست (Robbery) كود ثري'},
+      {id:5,code:'Code 4',arCode:'كود فور',ar:'المكان أمن وخالي',example:'فروم (Badge Number) تو (Dispatch) لاست (Robbery) كود فور جاري حاليا كود فور'},
+      {id:6,code:'Code 5',arCode:'كود فايف',ar:'جاري التحقق من المكان',example:'فروم (Badge Number) تو (Dispatch) لاست (Robbery) الشخص كود فايف'},
+      {id:7,code:'Code 6',arCode:'كود سكس',ar:'مسح البصمات وتصوير مسرح الجريمة',example:'فروم (Badge Number) تو (Dispatch) لاست (Robbery) الشخص كود سكس'},
+      {id:8,code:'Code 7',arCode:'كود سفن',ar:'قلتش أو سحر',example:'فروم (Badge Number) تو (Dispatch) لاست (Robbery) الشخص كود سفنكس'},
+      {id:9,code:'0-1',arCode:'زيرو ون',ar:'استراحة',example:'فروم (Badge Number) تو (Dispatch) زيرو ون'},
+      {id:10,code:'0-2',arCode:'زيرو تو',ar:'الإشارة واضحة',example:'فروم (Badge Number) تو (Dispatch) زيرو تو'},
+      {id:11,code:'0-3',arCode:'زيرو ثري',ar:'هل الإشارة واضحة',example:'فروم (Badge Number) تو (Badge Number) زيرو ثري'},
+      {id:12,code:'0-4',arCode:'زيرو فور',ar:'إلغاء البلاغ أو بلاغ كاذب',example:'فروم (Badge Number) تو (Dispatch) زيرو فور'},
+      {id:13,code:'0-5',arCode:'زيرو فايف',ar:'الشرطي مشغول أو غير متوفر',example:''},
+      {id:14,code:'0-6',arCode:'زيرو سكس',ar:'كرر البلاغ',example:'فروم (Dispatch) تو (Badge Number) زيرو سكس'},
+      {id:15,code:'0-7',arCode:'زيرو سفن',ar:'تسجيل خروج',example:'فروم (Badge Number) تو (Dispatch) زيرو سفن'},
+      {id:16,code:'0-8',arCode:'زيرو ايت',ar:'تسجيل دخول',example:'فروم (Badge Number) تو (Dispatch) زيرو ايت'},
+      {id:17,code:'10-1',arCode:'تن ون',ar:'مطاردة مركبة',example:'فروم (Badge Number) تو (Dispatch) امامي الان حالة تن ون (نوع المركبة/لونها/أول ثلاث أرقام من اللوحة)'},
+      {id:18,code:'10-2',arCode:'تن تو',ar:'غير صحيح',example:''},
+      {id:19,code:'10-3',arCode:'تن ثري',ar:'استيقاف مروري',example:'فروم (Badge Number) تو (Dispatch) امامي الان حالة تن ثري (نوع المركبة/لونها/أول ثلاث أرقام من اللوحة)'},
+      {id:20,code:'10-4',arCode:'تن فور',ar:'صحيح',example:''},
+      {id:21,code:'10-5',arCode:'تن فايف',ar:'سرقة مركبة',example:'فروم (Badge Number) تو (Dispatch) هل تسمح لي بالتوجه إلى تن فايف'},
+      {id:22,code:'10-6',arCode:'تن سكس',ar:'سرقة منزل',example:'فروم (Badge Number) تو (Dispatch) هل تسمح لي بالتوجه إلى تن سكس'},
+      {id:23,code:'10-7',arCode:'تن سفن',ar:'سرقة بقالة',example:'فروم (Badge Number) تو (Dispatch) هل تسمح لي بالتوجه إلى تن سفن'},
+      {id:24,code:'10-8',arCode:'تن ايت',ar:'سرقة مجوهرات',example:'فروم (Badge Number) تو (Dispatch) هل تسمح لي بالتوجه إلى تن ايت'},
+      {id:25,code:'10-9',arCode:'تن ناين',ar:'سرقة مصرف',example:'فروم (Badge Number) تو (Dispatch) هل تسمح لي بالتوجه إلى تن ناين'},
+      {id:26,code:'10-10',arCode:'تن تن',ar:'سرقة بنك مركزي',example:'فروم (Badge Number) تو (Dispatch) هل تسمح لي بالتوجه إلى تن تن'},
+      {id:27,code:'10-11',arCode:'تن اليفن',ar:'سرقة البوبكات',example:'فروم (Badge Number) تو (Dispatch) هل تسمح لي بالتوجه إلى تن اليفن'},
+      {id:28,code:'10-19',arCode:'تن ناينتين',ar:'مطاردة على الأقدام',example:'فروم (Badge Number) تو (Dispatch) لاست (Code) تحولت إلى تن ناينتين'},
+      {id:29,code:'Your 20',arCode:'يور توني',ar:'موقعك الحالي',example:'فروم (Badge Number) تو (Badge Number) يور توني'},
+      {id:30,code:'Dispatch',arCode:'دسباتش',ar:'مركز العمليات',example:'فروم (Badge Number) تو (Dispatch) امامي حالة توني ون'},
+      {id:31,code:'Shotfire',arCode:'شوت فاير',ar:'طلق نار',example:'فروم (Badge Number) تو (Dispatch) امامي حالة توني تو احتاج توني ثري'},
+      {id:32,code:'Need Backup',arCode:'اي نيد بكب',ar:'احتاج دعم',example:'فروم (Badge Number) تو (Dispatch) احتاج توني ثري'},
+      {id:33,code:'Badge Number',arCode:'بادج نمبر',ar:'رقمك العسكري',example:'فروم (Dispatch) تو (Name) بادج نمبر'},
+      {id:34,code:'Back to Service',arCode:'باك تو سيرفس',ar:'العودة إلى الخدمة',example:'فروم (Badge Number) تو (Dispatch) باك تو سيرفس'}
+    ]);
+    if(!this.g('uniforms'))this.s('uniforms',[
+      {id:1,rankId:'staff_sgt',image:'',scarf:{item:374,texture:0},jackets:{item:1060,texture:0},shirts:{item:386,texture:0},bodyArmor:{item:174,texture:0},bags:{item:229,texture:6},hands:{item:99,texture:9},legs:{item:436,texture:0},shoes:{item:18,texture:0},decals:{item:281,texture:0},hd:0}
+    ]);
+    if(!this.g('questions'))this.s('questions',[
+      {id:1,text:'\u0644\u0645\u0627\u0630\u0627 \u062a\u0631\u064a\u062f \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645\u061f',type:'essay',options:[]},
+      {id:2,text:'\u0645\u0627 \u0647\u064a \u062e\u0628\u0631\u062a\u0643 \u0627\u0644\u0633\u0627\u0628\u0642\u0629\u061f',type:'essay',options:[]},
+      {id:3,text:'\u0647\u0644 \u0644\u062f\u064a\u0643 \u062e\u0628\u0631\u0629 \u0641\u064a \u0627\u0644\u0628\u0648\u0644\u064a\u0633 \u0627\u0644\u0637\u0628\u064a\u0639\u064a\u061f',type:'choice',options:['\u0646\u0639\u0645','\u0644\u0627']},
+      {id:4,text:'\u0645\u0627 \u0623\u0648\u0642\u0627\u062a \u0646\u0634\u0627\u0637\u0643 \u0627\u0644\u0645\u0641\u0636\u0644\u0629\u061f',type:'essay',options:[]}
+    ]);
+    if(!this.g('cu'))this.s('cu',null);
+    if(!this.g('lang'))this.s('lang','ar');
+    if(!this.g('notifs'))this.s('notifs',[]);
+    if(this.g('appOpen')===null)this.s('appOpen',true);
+    if(!this.g('reports'))this.s('reports',[]);
+    if(!this.g('vehicles'))this.s('vehicles',[]);
+  }
+};
+D.init();
+lang=D.g('lang')||'ar';
+document.getElementById('lang'+(lang==='ar'?'AR':'EN')).classList.add('active');
+document.getElementById('lang'+(lang==='en'?'EN':'AR')).classList.remove('active');
+document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+
+function setLang(l){lang=l;D.s('lang',l);document.getElementById('langAR').classList.toggle('active',l==='ar');document.getElementById('langEN').classList.toggle('active',l==='en');document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';nav();page()}
+
+function R(id){return D.g('ranks').find(r=>r.id===id)||{id:'?',name:'Unknown',lv:99,color:'#666',sec:[],perms:[]}}
+function hasP(u,p){if(!u)return false;const r=R(u.rank);if(r.perms.includes('all'))return true;return r.perms.includes(p)}
+function isLeader(u){if(!u)return false;const ids=['commissioner','chief_dept','chief','deputy_chief','commander','colonel'];return ids.includes(u.rank)||hasP(u,'manage_users')||hasP(u,'promote')}
+function has(r,s){const k=R(r);return k.perms.includes('all')||k.perms.includes(s)}
+function bc(r){return 'rk-'+r}
+function toast(m,t='ok'){const e=document.getElementById('toast');e.textContent=m;e.className='toast '+t+' show';setTimeout(()=>e.classList.remove('show'),3000)}
+function compressImage(file,maxW=800,quality=0.6){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=function(e){const img=new Image();img.onload=function(){const canvas=document.createElement('canvas');let w=img.width,h=img.height;if(w>maxW){h=Math.round(h*maxW/w);w=maxW}canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,w,h);const data=canvas.toDataURL('image/jpeg',quality);resolve(data)};img.onerror=reject;img.src=e.target.result};reader.onerror=reject;reader.readAsDataURL(file)})}
+function getStorageUsage(){let total=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('mt_'))total+=localStorage.getItem(k).length*2}return{used:total,max:5*1024*1024,pct:Math.round(total/(5*1024*1024)*100)}}
+function checkStorage(){const s=getStorageUsage();if(s.pct>80)toast(lang==='ar'?'الذاكرة ممتلئة '+s.pct+'% - احذف بعض البيانات':'Storage '+s.pct+'% full - delete some data','err');else if(s.pct>60)toast(lang==='ar'?'الذاكرة '+s.pct+'% ممتلئة':'Storage '+s.pct+'% full','ok')}
+function cu(){return D.g('cu')}
+function su(u){D.s('cu',u)}
+function addLog(action,target,detail){const u=cu();const logs=D.g('logs')||[];logs.unshift({id:Date.now(),by:u?u.name:'System',action,target,detail,date:new Date().toISOString()});if(logs.length>200)logs.length=200;D.s('logs',logs)}
+function logout(){su(null);go('home');toast(t('loggedOut'))}
+function updateNotifBadge(){
+  const u=cu(),bell=document.getElementById('notifBell'),badge=document.getElementById('notifBadge');
+  if(!u||u.guest||!bell){if(bell)bell.style.display='none';return}
+  const notifs=D.g('notifs').filter(n=>n.uid===u.id&&!n.read);
+  bell.style.display='flex';
+  if(notifs.length>0){badge.style.display='flex';badge.textContent=notifs.length}else{badge.style.display='none'}
+}
+
+let pg='home';
+function go(p){pg=p;nav();page();updateNotifBadge()}
+
+function nav(){
+  const u=cu(),nl=document.getElementById('navLinks'),nr=document.getElementById('navRight');
+  let l='';
+  if(u&&!u.guest&&u.status==='ok'){
+    const k=R(u.rank);const hd=u.id==='admin'||k.perms.includes('dashboard')||k.perms.includes('all');
+    const mu=u.id==='admin'||k.perms.includes('manage_users')||k.perms.includes('promote');
+    const ma=hd||k.perms.includes('manage_apps');
+    l=`<a onclick="go('home')" class="${pg==='home'?'active':''}">${t('home')}</a>
+    <a onclick="go('laws')" class="${pg==='laws'?'active':''}">${t('laws')}</a>
+    <a onclick="go('anns')" class="${pg==='anns'?'active':''}">${t('news')}</a>
+    <a onclick="go('uniforms')" class="${pg==='uniforms'?'active':''}">${t('uniforms')}</a>
+    <a onclick="go('vehicles')" class="${pg==='vehicles'?'active':''}">${t('vehicles')}</a>
+    <a onclick="go('protocols')" class="${pg==='protocols'?'active':''}">${t('protocols')}</a>
+    <a onclick="go('reports')" class="${pg==='reports'?'active':''}">${t('reports')}</a>
+    <a onclick="go('apply')" class="${pg==='apply'?'active':''}">${t('apply')}</a>
+    <a onclick="go('myapps')" class="${pg==='myapps'?'active':''}">${t('myApps')}</a>
+    ${ma?`<a onclick="go('applications')" class="${pg==='applications'?'active':''}">${t('viewApps')}</a>`:''}
+    ${mu?`<a onclick="go('members')" class="${pg==='members'?'active':''}">${t('members')}</a>`:''}
+    ${hd?`<a onclick="go('admin')" class="${pg==='admin'?'active':''}">${t('admin')}</a>`:''}`;
+  }else if(u&&!u.guest&&u.status==='pending'){
+    l=`<a onclick="go('home')" class="${pg==='home'?'active':''}">${t('home')}</a>
+    <a onclick="go('laws')" class="${pg==='laws'?'active':''}">${t('laws')}</a>
+    <a onclick="go('apply')" class="${pg==='apply'?'active':''}">${t('apply')}</a>
+    <a onclick="go('anns')" class="${pg==='anns'?'active':''}">${t('news')}</a>`;
+  }else if(u&&u.guest){
+    l=`<a onclick="go('home')" class="${pg==='home'?'active':''}">${t('home')}</a>
+    <a onclick="go('laws')" class="${pg==='laws'?'active':''}">${t('laws')}</a>
+    <a onclick="go('apply')" class="${pg==='apply'?'active':''}">${t('apply')}</a>
+    <a onclick="go('anns')" class="${pg==='anns'?'active':''}">${t('news')}</a>`;
+  }else{
+    l=`<a onclick="go('home')" class="${pg==='home'?'active':''}">${t('home')}</a>
+    <a onclick="go('laws')" class="${pg==='laws'?'active':''}">${t('laws')}</a>
+    <a onclick="go('apply')" class="${pg==='apply'?'active':''}">${t('apply')}</a>`;
+  }
+  nl.innerHTML=l;
+  if(u){
+    const k=R(u.rank);
+    nr.innerHTML=`<div class="nav-user-info" onclick="go('profile')" style="cursor:pointer"><div class="nav-user-name">${u.name}</div><div class="nav-user-rank">${k.name}</div></div>
+    <div class="nav-avatar" onclick="go('profile')" style="cursor:pointer">${u.name.charAt(0)}</div>
+    <button class="btn btn-sm btn-ghost" onclick="logout()">${t('logout')}</button>`;
+  }else{
+    nr.innerHTML=`<button class="btn btn-sm btn-ghost" onclick="go('login')">${t('login')}</button>
+    <button class="btn btn-sm btn-glow" onclick="go('register')">${t('register')}</button>`;
+  }
+}
+
+function page(){
+  const m=document.getElementById('main'),u=cu();
+  switch(pg){
+    case 'home':m.innerHTML=pHome();break;
+    case 'login':m.innerHTML=pLogin();break;
+    case 'register':m.innerHTML=pRegister();break;
+    case 'laws':m.innerHTML=pLaws();break;
+    case 'apply':m.innerHTML=u?(u.guest?pApply():u.status!=='rejected'?pApply():pNeedLogin()):pApply();break;
+    case 'members':m.innerHTML=u&&u.status==='ok'&&(has(u?.rank,'members')||u?.id==='admin')?pMembers():pNoAccess();break;
+    case 'anns':m.innerHTML=pAnns();break;
+    case 'uniforms':m.innerHTML=u&&u.status==='ok'&&!u.guest?pUniforms():pNeedLogin();break;
+    case 'protocols':m.innerHTML=u&&u.status==='ok'&&!u.guest?pProtocols():pNeedLogin();break;
+    case 'myapps':m.innerHTML=u&&u.status==='ok'&&!u.guest?pMyApps():pNeedLogin();break;
+    case 'applications':m.innerHTML=u&&u.status==='ok'&&!u.guest?pApplications():pNeedLogin();break;
+    case 'admin':{const k=u?R(u.rank):null;const hd=u?.id==='admin'||(k&&(k.perms.includes('dashboard')||k.perms.includes('all')));m.innerHTML=hd?pAdmin():pNoAccess();break}
+    case 'profile':m.innerHTML=u&&!u.guest?pProfile():pNeedLogin();break;
+    case 'notifs':m.innerHTML=u&&!u.guest?pNotifs():pNeedLogin();break;
+    case 'reports':m.innerHTML=u&&u.status==='ok'&&!u.guest?pReports():pNeedLogin();break;
+    case 'vehicles':m.innerHTML=u&&u.status==='ok'&&!u.guest?pVehicles():pNeedLogin();break;
+    default:m.innerHTML=pHome();
+  }
+}
+
+function pNotifs(){
+  const u=cu();const notifs=D.g('notifs').filter(n=>n.uid===u.id).reverse();
+  const unread=notifs.filter(n=>!n.read).length;
+  return `<div class="section fade-up" style="max-width:800px;margin:0 auto">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center">
+      <div class="section-title">${t('notifications')} ${unread>0?`<span style="font-size:.8rem;color:var(--accent)">(${unread} ${t('unread')})</span>`:''}</div>
+      <div style="display:flex;gap:8px">
+        ${unread>0?`<button class="btn btn-sm btn-ghost" onclick="markAllRead()">${t('markRead')}</button>`:''}
+        ${notifs.length>0?`<button class="btn btn-sm btn-ghost" onclick="clearNotifs()">${t('clearAll')}</button>`:''}
+      </div>
+    </div>
+    ${notifs.length===0?`<div class="empty" style="padding:60px 0"><div class="e-icon" style="color:var(--accent)">N</div><p>${t('noNotifs')}</p></div>`
+    :`<div style="display:flex;flex-direction:column;gap:8px">${notifs.map(n=>{
+      const bg=n.read?'var(--bg1)':'rgba(79,195,247,.05)';
+      const border=n.read?'var(--border)':'rgba(79,195,247,.2)';
+      const icon=n.type==='accepted'?'[✓]':n.type==='rejected'?'[✗]':'[^]';
+      const color=n.type==='accepted'?'var(--success)':n.type==='rejected'?'var(--danger)':'var(--accent)';
+      const d=new Date(n.date);
+      const dateStr=d.toLocaleDateString(lang==='ar'?'ar-EN':'en-US',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+      return `<div class="card" style="padding:16px;background:${bg};border-color:${border};cursor:pointer" onclick="readNotif(${n.id})">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <div style="font-size:1.2rem;color:${color};font-weight:700;margin-top:2px">${icon}</div>
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:.9rem;color:var(--text1);margin-bottom:4px">${n.msg}${n.rank?' <span style="color:var(--accent)">(${n.rank})</span>':''}</div>
+            <div style="font-size:.75rem;color:var(--text3)">${dateStr}</div>
+          </div>
+          ${!n.read?`<div style="width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0"></div>`:''}
+        </div>
+      </div>`;
+    }).join('')}</div>`}
+  </div>`;
+}
+function readNotif(id){
+  const notifs=D.g('notifs');const n=notifs.find(x=>x.id===id);if(n){n.read=true;D.s('notifs',notifs);updateNotifBadge();go('notifs')}
+}
+function markAllRead(){
+  const u=cu();const notifs=D.g('notifs');notifs.forEach(n=>{if(n.uid===u.id)n.read=true});D.s('notifs',notifs);updateNotifBadge();go('notifs')
+}
+function clearNotifs(){
+  const u=cu();let notifs=D.g('notifs');notifs=notifs.filter(n=>n.uid!==u.id);D.s('notifs',notifs);updateNotifBadge();go('notifs')
+}
+
+function pReports(){
+  const u=cu();
+  const reports=D.g('reports').reverse();
+  const canView=isLeader(u)||hasP(u,'manage_users')||R(u.rank).lv<=12;
+  const myReports=reports.filter(r=>r.uid===u.id);
+  const allReports=canView?reports:[];
+  return `<div class="section fade-up" style="max-width:1000px;margin:0 auto">
+    <div class="section-header"><div class="section-title">${t('reports')}</div>
+    <button class="btn btn-glow btn-sm" onclick="openReportModal()">+ ${t('submitReport')}</button></div>
+    ${myReports.length>0?`<div style="margin-bottom:30px"><div class="section-title" style="font-size:1rem;margin-bottom:12px">${lang==='ar'?'تقاريري':'My Reports'}</div>
+    ${myReports.map(r=>`<div class="card" style="margin-bottom:12px;padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="font-size:1rem">${r.title}</h3><span class="status-badge s-${r.status==='pending'?'pending':r.status==='ok'?'active':'rejected'}">${r.status==='pending'?t('pending'):r.status==='ok'?t('approved'):t('rejected')}</span></div>
+      <div style="font-size:.8rem;color:var(--text3);margin-bottom:8px">${r.date} | ${r.callSign}</div>
+      <div style="font-size:.85rem;color:var(--text2);margin-bottom:8px">${r.details}</div>
+      ${r.image?`<img src="${r.image}" style="max-width:300px;border-radius:8px;margin-bottom:8px">`:''}
+      ${r.persons?`<div style="font-size:.8rem;color:var(--text3)"><strong>${t('reportPersons')}:</strong> ${r.persons}</div>`:''}
+    </div>`).join('')}</div>`:''}
+    ${canView&&allReports.length>0?`<div><div class="section-title" style="font-size:1rem;margin-bottom:12px">${lang==='ar'?'جميع التقارير':'All Reports'}</div>
+    ${allReports.map(r=>`<div class="card" style="margin-bottom:12px;padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:32px;height:32px;font-size:.8rem">${r.uname?r.uname.charAt(0):'?'}</div><div><h3 style="font-size:1rem">${r.title}</h3><div style="font-size:.75rem;color:var(--text3)">${r.uname} | ${r.callSign}</div></div></div><span class="status-badge s-${r.status==='pending'?'pending':r.status==='ok'?'active':'rejected'}">${r.status==='pending'?t('pending'):r.status==='ok'?t('approved'):t('rejected')}</span></div>
+      <div style="font-size:.8rem;color:var(--text3);margin-bottom:8px">${r.date}</div>
+      <div style="font-size:.85rem;color:var(--text2);margin-bottom:8px">${r.details}</div>
+      ${r.image?`<img src="${r.image}" style="max-width:300px;border-radius:8px;margin-bottom:8px">`:''}
+      ${r.persons?`<div style="font-size:.8rem;color:var(--text3)"><strong>${t('reportPersons')}:</strong> ${r.persons}</div>`:''}
+      ${r.status==='pending'?`<div style="display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)"><button class="btn btn-sm btn-success" onclick="hReport(${r.id},'ok')">${lang==='ar'?'تأكيد':'Approve'}</button><button class="btn btn-sm btn-danger" onclick="hReport(${r.id},'rejected')">${lang==='ar'?'رفض':'Reject'}</button></div>`:''}
+    </div>`).join('')}</div>`:''}
+    ${!canView&&myReports.length===0?`<div class="empty" style="padding:40px 0"><div class="e-icon" style="color:var(--accent)">R</div><p>${t('noReports')}</p></div>`:''}
+  </div>`;
+}
+function openReportModal(){
+  const u=cu();
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px">
+    <h2>${t('submitReport')}</h2>
+    <div class="form-group"><label>${t('reportTitle')} *</label><input type="text" class="form-input" id="rpTitle" required></div>
+    <div class="form-group"><label>${t('reportDetails')} *</label><textarea class="form-input" id="rpDetails" rows="5" required></textarea></div>
+    <div class="form-group"><label>${t('reportImage')}</label><input type="file" class="form-input" id="rpImage" accept="image/*" onchange="previewReportImage(event)"><div id="rpPreview" style="margin-top:8px"></div></div>
+    <div class="form-group"><label>${t('reportPersons')}</label><input type="text" class="form-input" id="rpPersons" placeholder="${lang==='ar'?'أسماء الأشخاص المشاركين...':'Names of persons involved...'}"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="button" class="btn btn-glow" onclick="submitReport()">${t('submit')}</button></div>
+  </div></div>`;
+}
+function previewReportImage(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){document.getElementById('rpPreview').innerHTML=`<img src="${ev.target.result}" style="max-width:200px;border-radius:8px">`};
+  reader.readAsDataURL(file);
+}
+function submitReport(){
+  const u=cu();if(!u||u.guest){toast(lang==='ar'?'سجّل دخول أولاً':'Login first','err');return}
+  const title=document.getElementById('rpTitle')?.value;
+  const details=document.getElementById('rpDetails')?.value;
+  const persons=document.getElementById('rpPersons')?.value||'';
+  if(!title||!details){toast(lang==='ar'?'املأ الحقول المطلوبة':'Fill required fields','err');return}
+  const fileInput=document.getElementById('rpImage');
+  const file=fileInput?.files[0];
+  const save=(image)=>{
+    const reports=D.g('reports')||[];
+    reports.push({id:Date.now(),uid:u.id,uname:u.name,callSign:u.callSign,title:title,details:details,image:image||'',persons:persons,status:'pending',date:new Date().toISOString().split('T')[0]});
+    if(D.s('reports',reports)!==false){document.getElementById('modal').innerHTML='';toast(t('reportSubmitted'));go('reports')}
+  };
+  if(file){
+    toast(lang==='ar'?'جاري ضغط الصورة...':'Compressing image...','ok');
+    compressImage(file,800,0.6).then(save).catch(function(){toast(lang==='ar'?'خطأ في قراءة الملف':'File read error','err')})
+  }else save('');
+}
+function hReport(id,status){
+  const reports=D.g('reports');const i=reports.findIndex(r=>r.id===id);reports[i].status=status;D.s('reports',reports);
+  const notifs=D.g('notifs');
+  notifs.push({id:Date.now(),uid:reports[i].uid,type:status==='ok'?'accepted':'rejected',msg:status==='ok'?(lang==='ar'?'تم قبول تقريرك':'Your report was accepted'):(lang==='ar'?'تم رفض تقريرك':'Your report was rejected'),rank:'',date:new Date().toISOString(),read:false});
+  D.s('notifs',notifs);updateNotifBadge();go('reports');toast(status==='ok'?(lang==='ar'?'تم التأكيد':'Approved'):(lang==='ar'?'تم الرفض':'Rejected'));
+}
+
+function pVehicles(){
+  const u=cu();const vehicles=D.g('vehicles');
+  return `<div class="section fade-up" style="max-width:1000px;margin:0 auto">
+    <div class="section-header"><div class="section-title">${t('vehicles')}</div></div>
+    ${vehicles.length===0?`<div class="empty" style="padding:40px 0"><div class="e-icon">[V]</div><p>${t('noVehicles')}</p></div>`
+    :`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">${vehicles.map(v=>{
+      const allowedRanks=v.ranks||[];
+      return `<div class="card" style="padding:0;overflow:hidden">
+        ${v.image?`<img src="${v.image}" style="width:100%;height:180px;object-fit:cover">`:''}
+        <div style="padding:16px"><h3 style="margin-bottom:8px;font-size:1.1rem">${v.name}</h3>
+        <div style="font-size:.7rem;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-family:Rajdhani,sans-serif">${lang==='ar'?'الرتب المسموحة':'Allowed Ranks'}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">${allowedRanks.map(rid=>{const r=R(rid);return `<span style="font-size:.7rem;padding:2px 8px;border-radius:4px;background:${r.color}20;color:${r.color}">${r.name}</span>`}).join('')}</div>
+        ${isLeader(u)?`<div style="margin-top:12px;display:flex;gap:6px"><button class="btn btn-sm btn-ghost" onclick="editVehicleModal(${v.id})">${t('edit')}</button><button class="btn btn-sm btn-danger" onclick="delVehicle(${v.id})">${t('delete')}</button></div>`:''}</div></div>`;
+    }).join('')}</div>`}
+  </div>`;
+}
+
+function pHome(){
+  const users=D.g('users'),laws=D.g('laws'),apps=D.g('apps'),u=cu();
+  const k=u&&!u.guest?R(u.rank):null;
+  const p=k?k.perms:[];
+  const all=p.includes('all');const ml=all||p.includes('manage_laws');const mu=all||p.includes('manage_users')||p.includes('promote');
+  return `<div class="hero fade-up"><div class="hero-content">
+  <div class="hero-logo"><img src="assets/LOGO_GIF.gif" alt="MT Police"></div>
+  <h1>${t('heroTitle')}<p class="police-text">${t('heroSub')}</p></h1>
+  <p class="hero-desc">${t('heroDesc')}</p>
+  <div class="hero-actions">
+    ${u?(u.guest?`<button class="btn btn-glow btn-lg" onclick="go('login')">${t('fullAccess')}</button>`:(mu?`<button class="btn btn-glow btn-lg" onclick="go('members')">${t('members')}</button>`:'')):`<button class="btn btn-glow btn-lg" onclick="go('register')">${t('registerBtn')}</button><button class="btn btn-ghost btn-lg" onclick="gLogin()">${t('guestBtn')}</button>`}
+  </div></div></div>
+
+  <div class="section"><div class="section-header"><div class="section-title">${t('deptTitle')}</div></div>
+  <div class="cards-grid">
+    <div class="card" onclick="go('laws')" style="cursor:pointer"><div class="card-icon" style="padding:6px"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:contain"></div><h3>${t('lawsTitle')}</h3><p>${t('lawsDesc')}</p></div>
+    <div class="card" onclick="go('apply')" style="cursor:pointer"><div class="card-icon" style="padding:6px"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:contain"></div><h3>${t('applyTitle')}</h3><p>${t('appsDesc')}</p></div>
+    <div class="card" onclick="go('protocols')" style="cursor:pointer"><div class="card-icon" style="padding:6px"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:contain"></div><h3>${t('protocols')}</h3><p>${lang==='ar'?'البروتوكولات والكود':'Protocols & codes'}</p></div>
+    <div class="card" onclick="go('reports')" style="cursor:pointer"><div class="card-icon" style="padding:6px"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:contain"></div><h3>${t('reports')}</h3><p>${lang==='ar'?'تقديم ومتابعة التقارير':'Submit & track reports'}</p></div>
+    <div class="card" onclick="go('anns')" style="cursor:pointer"><div class="card-icon" style="padding:6px"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:contain"></div><h3>${t('newsTitle')}</h3><p>${t('newsDesc')}</p></div>
+    ${ml?`<div class="card" onclick="go('uniforms')" style="cursor:pointer"><div class="card-icon" style="padding:6px"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:contain"></div><h3>${t('uniforms')}</h3><p>${lang==='ar'?'أزياء الرتب الرسمية':'Official rank uniforms'}</p></div>`:''}
+    ${ml?`<div class="card" onclick="go('vehicles')" style="cursor:pointer"><div class="card-icon" style="padding:6px"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:contain"></div><h3>${t('vehicles')}</h3><p>${lang==='ar'?'المركبات المعتمدة':'Approved vehicles'}</p></div>`:''}
+    ${mu?`<div class="card" onclick="go('members')" style="cursor:pointer"><div class="card-icon" style="padding:6px"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:contain"></div><h3>${t('membersTitle')}</h3><p>${t('membersDesc')}</p></div>`:''}
+  </div></div>
+  <div class="hero-banner"><div class="hero-banner-inner"><img src="assets/BANER_GIF.gif" alt="Metry Town"></div></div>
+  <div style="text-align:center;margin-top:40px"><img src="assets/WEBSITE.png" alt="Metry Town PD" style="max-width:600px;width:100%;border-radius:16px;opacity:.9"></div></div>`;
+}
+
+function pLogin(){
+  return `<div class="auth-page"><div class="auth-box fade-up">
+  <div style="text-align:center;margin-bottom:20px"><div class="nav-badge" style="margin:0 auto;width:60px;height:60px"><img src="assets/LOGO_PNG.png" alt="MT Police"></div></div>
+  <h2>${t('loginTitle')}</h2><p class="sub">${t('loginSub')}</p>
+  <form onsubmit="doLogin(event)">
+    <div class="form-group"><label>${t('email')}</label><input type="email" class="form-input" id="lEmail" placeholder="email@example.com" required></div>
+    <div class="form-group"><label>${t('password')}</label><input type="password" class="form-input" id="lPass" required></div>
+    <button type="submit" class="btn btn-glow btn-lg" style="width:100%">${t('login')}</button>
+  </form>
+  <div class="auth-divider">${lang==='ar'?'أو':'OR'}</div>
+  <button class="btn btn-ghost btn-lg" style="width:100%" onclick="gLogin()">${t('guestBtn')}</button>
+  <p class="auth-link">${t('noAccount')} <a onclick="go('register')">${t('register')}</a></p>
+  </div></div>`;
+}
+
+function doLogin(e){
+  e.preventDefault();
+  const em=document.getElementById('lEmail').value,ps=document.getElementById('lPass').value;
+  const u=D.g('users').find(u=>u.email===em&&u.pass===ps);
+  if(u){su(u);addLog('login',u.name,u.email);go('home');toast(t('welcome')+' '+u.name+'!')}else toast(t('errLogin'),'err');
+}
+function gLogin(){su({id:'g_'+Date.now(),name:'Guest',email:'',discord:'',callSign:'',rank:'cadet',guest:true,status:'ok',date:new Date().toISOString().split('T')[0]});go('home');toast('Welcome!')}
+
+function pRegister(){
+  return `<div class="auth-page"><div class="auth-box fade-up">
+  <div style="text-align:center;margin-bottom:16px"><img src="assets/LOGO_PNG.png" alt="MT" style="width:50px;height:50px;border-radius:50%;object-fit:cover"></div>
+  <h2>${t('regTitle')}</h2><p class="sub">${lang==='ar'?'انضم لشرطة مدينة ميتري':'Join Metry Town Police Department'}</p>
+  <form onsubmit="doReg(event)">
+    <div class="form-group"><label>${t('fullName')}</label><input type="text" class="form-input" id="rName" required></div>
+    <div class="form-group"><label>${t('email')}</label><input type="email" class="form-input" id="rEmail" required></div>
+    <div class="form-group"><label>${t('discord')}</label><input type="text" class="form-input" id="rDiscord" placeholder="username#0000" required></div>
+    <div class="form-group"><label>${t('callSign')}</label><input type="text" class="form-input" id="rCS" placeholder="PD-001" required></div>
+    <div class="form-group"><label>${t('password')}</label><input type="password" class="form-input" id="rPass" required></div>
+    <button type="submit" class="btn btn-glow btn-lg" style="width:100%">${t('register')}</button>
+  </form>
+  <p class="auth-link">${t('hasAccount')} <a onclick="go('login')">${t('login')}</a></p>
+  </div></div>`;
+}
+
+function doReg(e){
+  e.preventDefault();
+  const n=document.getElementById('rName').value,em=document.getElementById('rEmail').value,dc=document.getElementById('rDiscord').value,cs=document.getElementById('rCS').value,ps=document.getElementById('rPass').value;
+  const users=D.g('users');
+  if(users.find(u=>u.email===em)){toast(lang==='ar'?'البريد مستخدم':'Email taken','err');return}
+  users.push({id:'u_'+Date.now(),name:n,email:em,discord:dc,callSign:cs,rank:'pending',pass:ps,guest:false,status:'pending',date:new Date().toISOString().split('T')[0]});
+  if(D.s('users',users)===false)return;toast(lang==='ar'?'تم إنشاء الحساب! انتظر موافقة القيادة':'Account created! Wait for approval');go('login');
+}
+
+function pLaws(){
+  const laws=D.g('laws'),u=cu();
+  const lawCats=D.g('lawCats')||[];
+  const k=u?R(u.rank):null;const cm=k&&(k.perms.includes('manage_laws')||k.perms.includes('all'));
+  return `<div class="section fade-up"><div class="section-header"><div class="section-title">${t('lawsTitle')}</div><div style="display:flex;gap:8px">${cm?`<button class="btn btn-glow btn-sm" onclick="addLawCatModal()">+ ${lang==='ar'?'قسم':'Category'}</button>`:''}${cm?`<button class="btn btn-glow btn-sm" onclick="addLawModal()">+ ${t('add')}</button>`:''}</div></div>
+  <div style="text-align:center;margin-bottom:24px"><img src="assets/RULES.png" alt="Rules" style="max-width:350px;width:100%;border-radius:12px;opacity:.85"></div>
+  <div class="tabs" id="lawTabs"><button class="tab active" onclick="fLaw('all',this)">${lang==='ar'?'الكل':'All'}</button>${lawCats.map(c=>`<button class="tab" onclick="fLaw('${c.id}',this)" style="display:inline-flex;align-items:center;gap:4px">${lang==='ar'?c.ar:c.en}${cm?`<span onclick="event.stopPropagation();delLawCat('${c.id}')" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(248,113,113,.15);color:#f87171;font-size:.6rem;cursor:pointer;margin-right:2px" title="${lang==='ar'?'حذف القسم':'Delete category'}">&times;</span>`:''}</button>`).join('')}</div>
+  <div id="lawsList">${laws.map((l,i)=>`<div class="law-item" data-cat="${l.cat}"><div class="law-num">${i+1}</div><div class="law-body" style="flex:1"><div style="display:flex;justify-content:space-between;align-items:start"><h4>${l.t}</h4>${cm?`<div class="action-btns"><button class="btn btn-sm btn-ghost" onclick="editLawModal(${l.id})">${t('edit')}</button><button class="btn btn-sm btn-danger" onclick="delLaw(${l.id})">${t('delete')}</button></div>`:''}</div><p>${l.d}</p><div style="margin-top:8px;display:flex;gap:6px;align-items:center"><span class="rank-badge" style="background:rgba(56,189,248,.08);color:var(--accent)">${(lawCats.find(c=>c.id===l.cat)||{ar:l.cat,en:l.cat})[lang==='ar'?'ar':'en']}</span>${cm?`<button class="btn btn-sm btn-ghost" onclick="delLawCat('${l.cat}')" style="padding:2px 6px;font-size:.6rem">${lang==='ar'?'حذف القسم':'Delete cat'}</button>`:''}</div></div></div>`).join('')}</div></div>`;
+}
+function fLaw(c,b){document.querySelectorAll('#lawTabs .tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.law-item').forEach(i=>{i.style.display=(c==='all'||i.dataset.cat===c)?'flex':'none'})}
+
+function addLawModal(){
+  const lawCats=D.g('lawCats')||[];
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()"><h2>${t('add')} ${t('laws')}</h2><form onsubmit="addLaw(event)"><div class="form-group"><label>${lang==='ar'?'العنوان':'Title'}</label><input type="text" class="form-input" id="mLT" required></div><div class="form-group"><label>${lang==='ar'?'الوصف':'Description'}</label><textarea class="form-input" id="mLD" required></textarea></div><div class="form-group"><label>${lang==='ar'?'القسم':'Category'}</label><select class="form-input" id="mLC">${lawCats.map(c=>`<option value="${c.id}">${lang==='ar'?c.ar:c.en}</option>`).join('')}</select></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('add')}</button></div></form></div></div>`
+}
+function addLaw(e){e.preventDefault();const laws=D.g('laws')||[];laws.push({id:Date.now(),t:document.getElementById('mLT').value,d:document.getElementById('mLD').value,cat:document.getElementById('mLC').value});if(D.s('laws',laws)===false)return;addLog('law_add',document.getElementById('mLT').value,lang==='ar'?'إضافة قانون':'Law added');document.getElementById('modal').innerHTML='';go('laws');toast(lang==='ar'?'تمت إضافة القانون':'Law added')}
+function editLawModal(id){
+  const l=D.g('laws').find(x=>x.id===id);const lawCats=D.g('lawCats')||[];
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()"><h2>${t('edit')} ${t('laws')}</h2><form onsubmit="saveLaw(event,${id})"><div class="form-group"><label>${lang==='ar'?'العنوان':'Title'}</label><input type="text" class="form-input" id="mLT" value="${l.t}" required></div><div class="form-group"><label>${lang==='ar'?'الوصف':'Description'}</label><textarea class="form-input" id="mLD" required>${l.d}</textarea></div><div class="form-group"><label>${lang==='ar'?'القسم':'Category'}</label><select class="form-input" id="mLC">${lawCats.map(c=>`<option value="${c.id}" ${c.id===l.cat?'selected':''}>${lang==='ar'?c.ar:c.en}</option>`).join('')}</select></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('save')}</button></div></form></div></div>`
+}
+function saveLaw(e,id){e.preventDefault();const laws=D.g('laws');const i=laws.findIndex(x=>x.id===id);laws[i]={...laws[i],t:document.getElementById('mLT').value,d:document.getElementById('mLD').value,cat:document.getElementById('mLC').value};if(D.s('laws',laws)===false)return;document.getElementById('modal').innerHTML='';go('laws');toast(lang==='ar'?'تم تحديث القانون':'Law updated')}
+function delLaw(id){if(!confirm(lang==='ar'?'حذف؟':'Delete?'))return;const l=D.g('laws').find(x=>x.id===id);if(D.s('laws',D.g('laws').filter(l=>l.id!==id))===false)return;addLog('law_delete',l?l.t:'Unknown',lang==='ar'?'حذف قانون':'Law deleted');go('laws');toast(lang==='ar'?'تم الحذف':'Deleted')}
+function addLawCatModal(){
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:420px"><h2>${lang==='ar'?'إضافة قسم قوانين':'Add Law Category'}</h2>
+  <div class="form-group"><label>${lang==='ar'?'الاسم بالعربي':'Arabic Name'}</label><input type="text" class="form-input" id="lcAr" required></div>
+  <div class="form-group"><label>${lang==='ar'?'الاسم بالانجليزي':'English Name'}</label><input type="text" class="form-input" id="lcEn" required></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="button" class="btn btn-glow" onclick="saveLawCat()">${t('add')}</button></div></div></div>`
+}
+function saveLawCat(){
+  const ar=document.getElementById('lcAr')?.value;const en=document.getElementById('lcEn')?.value;
+  if(!ar||!en){toast(lang==='ar'?'املأ الحقول':'Fill fields','err');return}
+  const cats=D.g('lawCats')||[];
+  const id=en.toLowerCase().replace(/\s+/g,'_');
+  if(cats.find(c=>c.id===id)){toast(lang==='ar'?'القسم موجود':'Category exists','err');return}
+  cats.push({id:id,ar:ar,en:en});if(D.s('lawCats',cats)===false)return;addLog('law_add',en,lang==='ar'?'إضافة قسم قوانين':'Law category added');document.getElementById('modal').innerHTML='';go('laws');toast(lang==='ar'?'تمت إضافة القسم':'Category added')
+}
+function delLawCat(catId){
+  if(!confirm(lang==='ar'?'حذف القسم وقوانينه؟':'Delete category and its laws?'))return;
+  const cats=(D.g('lawCats')||[]).filter(c=>c.id!==catId);if(D.s('lawCats',cats)===false)return;
+  const laws=(D.g('laws')||[]).filter(l=>l.cat!==catId);D.s('laws',laws);
+  addLog('law_delete',catId,lang==='ar'?'حذف قسم قوانين':'Law category deleted');
+  go('laws');toast(lang==='ar'?'تم الحذف':'Deleted')
+}
+function clM(e){if(e.target.classList.contains('modal-overlay'))document.getElementById('modal').innerHTML=''}
+function closeModal(id){document.getElementById(id).classList.remove('active')}
+
+function pApply(){
+  const u=cu();
+  const appOpen=D.g('appOpen');
+  const apps=u?D.g('apps').filter(a=>a.uid===u.id):[];
+  const questions=D.g('questions')||[];
+  const appStep=window._appStep||1;
+  let html=`<div class="section fade-up"><div class="section-header"><div class="section-title">${t('applyTitle')}</div></div>
+  <div style="text-align:center;margin-bottom:24px"><img src="assets/APLLY_POLICE.png" alt="Apply" style="max-width:350px;width:100%;border-radius:12px;opacity:.85"></div>`;
+  if(apps.length>0){
+    html+=`<div class="section-header"><div class="section-title" style="font-size:1rem">${t('myApps')}</div></div><div class="table-wrap" style="margin-bottom:30px"><table><thead><tr><th>#</th><th>${t('appStatus')}</th><th>${t('appDate')}</th></tr></thead><tbody>`;
+    apps.forEach(a=>{
+      const sc=a.status==='pending'?'pending':a.status==='ok'?'active':'rejected';
+      const sl=a.status==='pending'?t('pending'):a.status==='ok'?t('approved'):t('rejected');
+      html+=`<tr><td>#${a.id}</td><td><span class="status-badge s-${sc}">${sl}</span></td><td>${a.date}</td></tr>`;
+    });
+    html+=`</tbody></table></div>`;
+  }
+  if(!appOpen){
+    html+=`<div class="card" style="max-width:600px;margin:0 auto;padding:40px;text-align:center;border-color:var(--danger)"><div style="width:80px;height:80px;margin:0 auto 20px;border-radius:50%;overflow:hidden;border:2px solid var(--danger);box-shadow:0 0 30px rgba(248,113,113,.2)"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:cover;opacity:.6;filter:grayscale(1)"></div><h2 style="margin-bottom:8px;color:var(--danger)">${t('appClosed')}</h2><p style="color:var(--text3)">${t('appClosedDesc')}</p></div>`;
+  } else if(!u){
+    html+=`<div style="max-width:700px;margin:0 auto"><div class="card" style="padding:24px">
+      <h3 style="margin-bottom:8px">${t('tellAbout')}</h3>
+      <p style="color:var(--text3);font-size:.85rem;margin-bottom:20px">${t('tellAboutDesc')}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="form-group"><label>${t('name')} *</label><input type="text" class="form-input" id="aName" required></div>
+        <div class="form-group"><label>${t('age')} *</label><input type="number" class="form-input" id="aAge" min="13" max="99" required></div>
+        <div class="form-group"><label>${t('rpName')} *</label><input type="text" class="form-input" id="aRPName" required></div>
+        <div class="form-group"><label>${t('rpAge')} *</label><input type="number" class="form-input" id="aRPAge" min="13" max="99" required></div>
+      </div>
+      <div class="form-group"><label>${t('email')} *</label><input type="email" class="form-input" id="aEmail" required></div>
+      <div class="form-group"><label>${t('discord')} *</label><input type="text" class="form-input" id="aDiscord" required></div>
+      <div class="form-group"><label>${t('experience')} *</label><textarea class="form-input" id="aExp" required></textarea></div>
+      <div class="form-group"><label>${t('charDesc')} *</label><textarea class="form-input" id="aCharDesc" style="min-height:120px" required></textarea></div>
+      <button type="button" class="btn btn-glow btn-lg" style="margin-top:16px;width:100%" onclick="goStep2()">${t('next')}</button>
+    </div></div>`;
+  }else if(appStep===1){
+    html+=`<div style="max-width:700px;margin:0 auto"><div class="card" style="padding:24px">
+      <h3 style="margin-bottom:8px">${t('tellAbout')}</h3>
+      <p style="color:var(--text3);font-size:.85rem;margin-bottom:20px">${t('tellAboutDesc')}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="form-group"><label>${t('name')} *</label><input type="text" class="form-input" id="aName" value="${u.name}" required></div>
+        <div class="form-group"><label>${t('age')} *</label><input type="number" class="form-input" id="aAge" min="13" max="99" required></div>
+        <div class="form-group"><label>${t('rpName')} *</label><input type="text" class="form-input" id="aRPName" placeholder="${lang==='ar'?'اسمك في اللعبة':'Your RP name'}" required></div>
+        <div class="form-group"><label>${t('rpAge')} *</label><input type="number" class="form-input" id="aRPAge" min="13" max="99" required></div>
+      </div>
+      <div class="form-group"><label>${t('experience')} *</label><textarea class="form-input" id="aExp" placeholder="${lang==='ar'?'اذكر خبراتك السابقة...':'Your previous experience...'}" required></textarea></div>
+      <div class="form-group"><label>${t('charDesc')} *</label><textarea class="form-input" id="aCharDesc" placeholder="${lang==='ar'?'اشرح عن شخصيتك في RP...':'Describe your RP character...'}" style="min-height:120px" required></textarea></div>
+      <button type="button" class="btn btn-glow btn-lg" style="margin-top:16px;width:100%" onclick="goStep2()">${t('next')}</button>
+    </div></div>`;
+  }else{
+    html+=`<div style="max-width:700px;margin:0 auto"><div class="card" style="padding:24px">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window._appStep=1;go('apply')" style="margin-bottom:16px">${t('back')}</button>
+      <h3 style="margin-bottom:20px">${t('protocols')}</h3>
+      <div id="qForm">`;
+    questions.forEach(q=>{
+      if(q.type==='essay'){
+        html+=`<div class="form-group" style="margin-bottom:20px"><label>${q.text} *</label><textarea class="form-input" id="aq${q.id}" required></textarea></div>`;
+      }else{
+        html+=`<div class="form-group" style="margin-bottom:20px"><label>${q.text} *</label><div class="form-radio">`;
+        q.options.forEach(o=>{html+=`<label><input type="radio" name="aq${q.id}" value="${o}" required><span>${o}</span></label>`});
+        html+=`</div></div>`;
+      }
+    });
+    html+=`</div><button type="button" class="btn btn-glow btn-lg" style="margin-top:16px;width:100%" onclick="subApp(event)">${t('submit')}</button></div></div>`;
+  }
+  html+=`</div>`;
+  return html;
+}
+function goStep2(){window._appStep=2;go('apply')}
+function subApp(e){
+  e.preventDefault();
+  if(!D.g('appOpen')){toast(t('appClosed'),'err');return}
+  const u=cu();const apps=D.g('apps');const questions=D.g('questions')||[];
+  const answers={};
+  answers.name=document.getElementById('aName')?.value||u?.name||'';
+  answers.age=document.getElementById('aAge')?.value||'';
+  answers.rpName=document.getElementById('aRPName')?.value||'';
+  answers.rpAge=document.getElementById('aRPAge')?.value||'';
+  answers.exp=document.getElementById('aExp')?.value||'';
+  answers.charDesc=document.getElementById('aCharDesc')?.value||'';
+  const email=document.getElementById('aEmail')?.value||u?.email||'';
+  const discord=document.getElementById('aDiscord')?.value||u?.discord||'';
+  const cs=u?.callSign||'';
+  questions.forEach(q=>{
+    if(q.type==='essay'){answers['q'+q.id]=document.getElementById('aq'+q.id)?.value||''}
+    else{const sel=document.querySelector(`input[name="aq${q.id}"]:checked`);answers['q'+q.id]=sel?sel.value:''}
+  });
+  apps.push({id:Date.now(),uid:u?u.id:'guest_'+Date.now(),uname:answers.name,discord:discord,cs:cs,answers,status:'pending',date:new Date().toISOString().split('T')[0]});
+  if(D.s('apps',apps)===false)return;window._appStep=1;toast(t('submit')+'!');go('apply')
+}
+
+function pMembers(){
+  const users=D.g('users').filter(u=>!u.guest&&u.status==='ok'),ranks=D.g('ranks').filter(r=>r.id!=='pending');
+  const u=cu();
+  const canViewInfo=u&&(isLeader(u)||hasP(u,'manage_users'));
+  const sortedRanks=ranks.sort((a,b)=>a.lv-b.lv);
+  let html=`<div class="section fade-up" style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:50px;position:relative">
+      <div style="width:100px;height:100px;margin:0 auto 20px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);box-shadow:0 0 40px rgba(56,189,248,.25),0 0 80px rgba(56,189,248,.1);animation:shieldGlow 3s ease-in-out infinite"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:cover"></div>
+      <h1 style="font-family:'Orbitron',sans-serif;font-size:1.6rem;background:linear-gradient(135deg,#fff,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;margin-bottom:6px">METRY TOWN</h1>
+      <p style="font-family:'Rajdhani',sans-serif;font-size:.75rem;color:var(--accent);letter-spacing:6px;text-transform:uppercase">${lang==='ar'?'قسم الشرطة':'Police Department'}</p>
+    </div>`;
+  sortedRanks.forEach(r=>{
+    const rankUsers=users.filter(u2=>u2.rank===r.id);
+    html+=`<div style="margin-bottom:32px;border:1px solid ${r.color}15;border-radius:16px;overflow:hidden;background:${r.color}04">
+      <div style="padding:14px 24px;background:linear-gradient(90deg,${r.color}18,${r.color}08);display:flex;align-items:center;gap:12px;border-bottom:1px solid ${r.color}20">
+        <div style="width:36px;height:36px;border-radius:10px;background:${r.color}20;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:${r.color};box-shadow:0 0 14px ${r.color}80"></span></div>
+        <div><span style="font-family:'Orbitron',sans-serif;font-size:.85rem;color:${r.color};letter-spacing:2px;text-transform:uppercase">${r.name}</span></div>
+        <span style="margin-right:auto;font-size:.65rem;color:var(--text3);font-family:'Rajdhani',sans-serif;background:${r.color}12;padding:3px 10px;border-radius:10px;border:1px solid ${r.color}20">${rankUsers.length} ${lang==='ar'?'عضو':'members'}</span>
+      </div>`;
+    if(rankUsers.length===0){
+      html+=`<div style="padding:30px;text-align:center;color:var(--text3);font-size:.8rem;font-style:italic">${lang==='ar'?'لا يوجد أعضاء في هذه الرتبة':'No members in this rank'}</div>`;
+    }else{
+      html+=`<div style="padding:12px">`;
+      rankUsers.forEach((m,idx)=>{
+        html+=`<div style="display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:10px;cursor:pointer;transition:.3s;margin-bottom:${idx<rankUsers.length-1?'4px':'0'};border:1px solid transparent" onmouseover="this.style.background='${r.color}08';this.style.borderColor='${r.color}20'" onmouseout="this.style.background='';this.style.borderColor='transparent'" onclick="viewMember('${m.id}')">
+          <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,${r.color}30,${r.color}10);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:${r.color};border:1px solid ${r.color}25;flex-shrink:0">${m.name.charAt(0)}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:.95rem;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.name}</div>
+          </div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:.8rem;color:${r.color};letter-spacing:1px;background:${r.color}10;padding:4px 12px;border-radius:8px;border:1px solid ${r.color}18;flex-shrink:0">${m.callSign}</div>
+          ${canViewInfo?`<div style="display:flex;gap:12px;flex-shrink:0">
+            <span style="font-size:.75rem;color:var(--text3);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${m.email}">${m.email}</span>
+            <span style="font-size:.75rem;color:var(--text3);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${m.discord}">${m.discord}</span>
+          </div>`:''}
+        </div>`;
+      });
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+function viewMember(id){
+  const m=D.g('users').find(u=>u.id===id);if(!m)return;
+  const k=R(m.rank);const u=cu();const canInfo=u&&(isLeader(u)||hasP(u,'manage_users'));
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:440px;text-align:center">
+    <div style="position:relative;width:80px;height:80px;margin:0 auto 20px">
+      <div style="width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid ${k.color};box-shadow:0 0 30px ${k.color}40"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:cover;opacity:.15"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:${k.color};font-family:'Orbitron',sans-serif">${m.name.charAt(0)}</div>
+    </div>
+    <h2 style="font-family:'Orbitron',sans-serif;font-size:1.1rem;color:#fff;margin-bottom:6px;letter-spacing:1px">${m.name}</h2>
+    <span style="display:inline-block;font-family:'Orbitron',sans-serif;font-size:.7rem;color:${k.color};letter-spacing:2px;background:${k.color}15;padding:4px 16px;border-radius:20px;border:1px solid ${k.color}25;margin-bottom:4px">${k.name}</span>
+    <div style="font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--accent);letter-spacing:2px;margin-bottom:20px">${m.callSign}</div>
+    <div style="text-align:right;border-top:1px solid var(--border);padding-top:16px">
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><span style="color:var(--text3);font-size:.8rem;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('callSign')}</span><span style="color:var(--accent);font-family:Orbitron;font-size:.85rem;letter-spacing:1px">${m.callSign}</span></div>
+      ${canInfo?`
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><span style="color:var(--text3);font-size:.8rem;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('email')}</span><span style="font-size:.85rem">${m.email}</span></div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><span style="color:var(--text3);font-size:.8rem;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('discord')}</span><span style="font-size:.85rem">${m.discord}</span></div>
+      `:''}
+    </div>
+    <div class="modal-actions" style="justify-content:center;margin-top:24px"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button></div>
+  </div></div>`;
+}
+
+function pMyApps(){
+  return `<div class="section fade-up" style="max-width:1000px;margin:0 auto">
+    <div class="section-header"><div class="section-title">${t('allApps')}</div></div>
+    <div style="text-align:center;margin:60px 0">
+      <button class="btn btn-glow btn-lg" onclick="openAppModal()" style="min-width:300px;padding:24px 48px;font-size:1.3rem;border-radius:16px;box-shadow:0 0 30px rgba(79,195,247,.3)">${t('submitNow')}</button>
+    </div>
+  </div>`;
+}
+
+function pApplications(){
+  const u=cu();const k=R(u.rank);const p=k.perms;const all=p.includes('all');
+  const ma=all||p.includes('manage_apps');
+  if(!ma)return pNeedLogin();
+  const apps=D.g('apps');
+  let html=`<div class="section fade-up" style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:40px">
+      <div style="width:70px;height:70px;margin:0 auto 16px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);box-shadow:0 0 30px rgba(56,189,248,.2)"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:cover"></div>
+      <h1 style="font-family:'Orbitron',sans-serif;font-size:1.3rem;background:linear-gradient(135deg,#fff,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:3px">${t('allApps')}</h1>
+    </div>`;
+  if(apps.length===0){
+    html+=`<div class="empty" style="padding:60px 0"><div style="width:60px;height:60px;margin:0 auto 16px;border-radius:50%;overflow:hidden;border:2px solid var(--border);opacity:.5"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"></div><p style="color:var(--text3)">${t('noApps')}</p></div>`;
+  }else{
+    html+=`<div class="tabs" id="appTabs" style="margin-bottom:24px">
+      <button class="tab active" onclick="filterApps('all',this)">${lang==='ar'?'الكل':'All'} (${apps.length})</button>
+      <button class="tab" onclick="filterApps('pending',this)">${t('pending')} (${apps.filter(a=>a.status==='pending').length})</button>
+      <button class="tab" onclick="filterApps('ok',this)">${t('approved')} (${apps.filter(a=>a.status==='ok').length})</button>
+      <button class="tab" onclick="filterApps('rejected',this)">${t('rejected')} (${apps.filter(a=>a.status==='rejected').length})</button>
+    </div>
+    <div id="appsList">`;
+    apps.forEach(a=>{
+      const sc=a.status==='pending'?'pending':a.status==='ok'?'active':'rejected';
+      const sl=a.status==='pending'?t('pending'):a.status==='ok'?t('approved'):t('rejected');
+      html+=`<div class="card app-item" data-st="${a.status}" style="margin-bottom:16px;padding:24px;${a.status!=='pending'?'opacity:.55':''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent3),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;border:1px solid rgba(56,189,248,.2)">${a.uname?a.uname.charAt(0):'?'}</div>
+            <div><h3 style="margin-bottom:2px;font-size:1rem">${a.uname||'Unknown'}</h3><div style="font-size:.7rem;color:var(--text3)">${a.date}</div></div>
+          </div>
+          <span class="status-badge s-${sc}">${sl}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+          <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.65rem;color:var(--text3);margin-bottom:3px;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('name')}</div><div style="font-size:.85rem;font-weight:700">${a.answers?.name||a.uname||'-'}</div></div>
+          <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.65rem;color:var(--text3);margin-bottom:3px;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('email')}</div><div style="font-size:.85rem">${a.email||'-'}</div></div>
+          <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.65rem;color:var(--text3);margin-bottom:3px;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('discord')}</div><div style="font-size:.85rem">${a.discord||'-'}</div></div>
+          <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.65rem;color:var(--text3);margin-bottom:3px;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('callSign')}</div><div style="font-size:.85rem;color:var(--accent);font-family:Orbitron">${a.cs||'-'}</div></div>
+        </div>
+        ${a.answers?.title?`<div style="margin-bottom:10px"><div style="font-size:.65rem;color:var(--text3);margin-bottom:3px;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('whatRequest')}</div><div style="font-size:.95rem;font-weight:700">${a.answers.title}</div></div>`:''}
+        ${a.answers?.description?`<div style="margin-bottom:12px"><div style="font-size:.65rem;color:var(--text3);margin-bottom:3px;font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px">${t('describeRequest')}</div><div style="font-size:.85rem;color:var(--text2);padding:12px;background:var(--bg2);border-radius:8px;line-height:1.7">${a.answers.description}</div></div>`:''}
+        ${a.status==='pending'?`<div style="display:flex;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"><button class="btn btn-sm btn-success" onclick="hApp(${a.id},'ok')">${lang==='ar'?'قبول':'Approve'}</button><button class="btn btn-sm btn-danger" onclick="hApp(${a.id},'rejected')">${lang==='ar'?'رفض':'Reject'}</button><button class="btn btn-sm btn-ghost" onclick="delAppAdmin(${a.id})" style="margin-right:auto">${lang==='ar'?'حذف':'Delete'}</button></div>`:`<div style="display:flex;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"><button class="btn btn-sm btn-ghost" onclick="delAppAdmin(${a.id})">${lang==='ar'?'حذف':'Delete'}</button></div>`}
+      </div>`;
+    });
+    html+=`</div>`;
+  }
+  html+=`</div>`;
+  return html;
+}
+let currentCat='all';
+function filterCat(cat,btn){currentCat=cat;document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');applyFilters()}
+function filterApps(s,btn){document.querySelectorAll('#appTabs .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');window._appStatusFilter=s;applyFilters()}
+function applyFilters(){const s=window._appStatusFilter||'all';document.querySelectorAll('#appsList .app-item').forEach(c=>{const matchStatus=s==='all'||c.dataset.st===s;const matchCat=currentCat==='all'||c.dataset.cat===currentCat;c.style.display=(matchStatus&&matchCat)?'':'none'})}
+function delAppAdmin(id){if(!confirm(lang==='ar'?'حذف الطلب؟':'Delete application?'))return;const a=D.g('apps').find(x=>x.id===id);const apps=D.g('apps').filter(a=>a.id!==id);if(D.s('apps',apps)===false)return;addLog('delete',a?a.uname:'Unknown',lang==='ar'?'حذف طلب من الإدارة':'Application deleted from admin');go('applications');toast(lang==='ar'?'تم الحذف':'Deleted')}
+
+function openAppModal(){
+  const u=cu();
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px">
+    <h2>${t('submitNow')}</h2>
+    ${!u?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <div class="form-group"><label>${t('name')} *</label><input type="text" class="form-input" id="apName" required></div>
+      <div class="form-group"><label>${t('email')} *</label><input type="email" class="form-input" id="apEmail" required></div>
+      <div class="form-group"><label>${t('discord')} *</label><input type="text" class="form-input" id="apDiscord" required></div>
+      <div class="form-group"><label>${t('callSign')}</label><input type="text" class="form-input" id="apCS"></div>
+    </div>`:''}
+    <div class="form-group"><label>${t('whatRequest')} *</label><input type="text" class="form-input" id="apTitle" placeholder="${lang==='ar'?'عنوان الطلب...':'Request title...'}" required></div>
+    <div class="form-group"><label>${t('describeRequest')} *</label><textarea class="form-input" id="apDesc" rows="5" placeholder="${lang==='ar'?'اشرح طلبك بالتفصيل...':'Describe your request...'}" required></textarea></div>
+    <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="button" class="btn btn-glow" onclick="submitApp()">${t('submit')}</button></div>
+  </div></div>`;
+}
+function submitApp(){
+  const u=cu();
+  const title=document.getElementById('apTitle')?.value;
+  const desc=document.getElementById('apDesc')?.value;
+  if(!title||!desc){toast(lang==='ar'?'املأ كل الحقول':'Fill all fields','err');return}
+  const name=u?u.name:(document.getElementById('apName')?.value||'Guest');
+  const email=u?u.email:(document.getElementById('apEmail')?.value||'');
+  const discord=u?u.discord:(document.getElementById('apDiscord')?.value||'');
+  const cs=u?u.callSign:(document.getElementById('apCS')?.value||'');
+  const apps=D.g('apps')||[];
+  apps.push({id:Date.now(),uid:u?u.id:'guest_'+Date.now(),uname:name,email:email,discord:discord,cs:cs,appType:'request',answers:{title:title,description:desc,name:name},status:'pending',date:new Date().toISOString().split('T')[0]});
+  if(D.s('apps',apps)!==false){document.getElementById('modal').innerHTML='';toast(t('appSubmitted'));go('myapps')}
+}
+
+function doPromote(uid){
+  const me=cu();if(!me||!isLeader(me)){toast(lang==='ar'?'لا تملك صلاحية':'No permission','err');return}
+  const sel=document.getElementById('prom_'+uid);if(!sel)return;
+  const newRank=sel.value;
+  const users=D.g('users');const i=users.findIndex(u=>u.id===uid);
+  if(i===-1)return;
+  users[i].rank=newRank;  D.s('users',users);
+  const c=cu();if(c&&c.id===uid)su(users[i]);
+  at='promote';go('admin');toast(t('promoted'));
+}
+
+function pProtocols(){
+  const protocols=D.g('protocols');
+  return `<div class="section fade-up"><div class="section-header"><div class="section-title">${t('protocolTitle')}</div><div style="font-size:.85rem;color:var(--text3)">${t('protocolDesc')}</div></div>
+  <div style="display:flex;flex-direction:column;gap:2px">
+    ${protocols.map((p,i)=>{
+      const bg=i%2===0?'var(--bg2)':'var(--bg1)';
+      return `<div style="background:${bg};border-radius:12px;padding:16px 20px;display:grid;grid-template-columns:140px 1fr 1fr 1fr;gap:16px;align-items:center">
+        <div>
+          <div style="font-family:Orbitron;font-size:.9rem;color:var(--accent);margin-bottom:2px">${p.code}</div>
+          <div style="font-size:.8rem;color:var(--text3)">${p.arCode}</div>
+        </div>
+        <div style="font-size:.85rem;color:var(--text2)">${p.ar}</div>
+        <div style="font-size:.8rem;color:var(--text3);font-style:italic">${p.example||'-'}</div>
+        <div style="font-size:.8rem;color:var(--accent)">${p.code}</div>
+      </div>`;
+    }).join('')}
+  </div></div>`;
+}
+
+function pUniforms(){
+  const uniforms=D.g('uniforms'),ranks=D.g('ranks'),u=cu();
+  const parts=['scarf','jackets','shirts','bodyArmor','bags','hands','legs','shoes','decals'];
+  const partLabels=[t('scarf'),t('jackets'),t('shirts'),t('bodyArmor'),t('bags'),t('hands'),t('legs'),t('shoes'),t('decals')];
+  return `<div class="section fade-up"><div class="section-header"><div class="section-title">${t('uniformTitle')}</div></div>
+  ${uniforms.length===0?`<div class="empty"><div class="e-icon">[U]</div><p>${lang==='ar'?'لا توجد أزياء':'No uniforms yet'}</p></div>`:
+  `<div style="display:flex;flex-direction:column;gap:24px">${uniforms.map(u2=>{
+    const rk=ranks.find(r=>r.id===u2.rankId);
+    return `<div class="card" style="padding:0;overflow:hidden">
+      <div style="display:flex;flex-direction:row;min-height:300px">
+        <div style="flex:0 0 250px;background:var(--bg2);display:flex;align-items:center;justify-content:center;position:relative">
+          ${u2.image?`<img src="${u2.image}" alt="${rk?rk.name:''}" style="width:100%;height:100%;object-fit:cover">`:`<div style="text-align:center;color:var(--text3)"><div style="font-size:3rem;margin-bottom:8px">[U]</div><div style="font-size:.8rem">${lang==='ar'?'لا توجد صورة':'No image'}</div></div>`}
+        </div>
+        <div style="flex:1;padding:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div>
+              <h3 style="margin-bottom:4px">${rk?rk.name:u2.rankId}</h3>
+              <div style="font-size:.75rem;color:var(--text3)">HD: ${u2.hd||0}</div>
+            </div>
+            <span class="rank-badge" style="background:${rk?rk.color+'20':'#33320'};color:${rk?rk.color:'#999'}">${rk?rk.name:''}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            ${parts.map((p,i)=>`<div style="background:var(--bg2);padding:8px 12px;border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${partLabels[i]}</div><div style="font-family:Orbitron;font-size:.85rem;color:var(--accent)">Item: ${u2[p]?.item??0} <span style="color:var(--text3)">Textures: ${u2[p]?.texture??0}</span></div></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('')}</div>`}
+  </div>`;
+}
+function saveUniform(e,rankId){e.preventDefault();const uniforms=D.g('uniforms');const imgFile=document.getElementById('u_image')?.files[0];const save=(imgData)=>{const u={id:Date.now(),rankId,image:imgData||'',scarf:{item:+document.getElementById('u_scarf_item').value||0,texture:+document.getElementById('u_scarf_tex').value||0},jackets:{item:+document.getElementById('u_jackets_item').value||0,texture:+document.getElementById('u_jackets_tex').value||0},shirts:{item:+document.getElementById('u_shirts_item').value||0,texture:+document.getElementById('u_shirts_tex').value||0},bodyArmor:{item:+document.getElementById('u_bodyArmor_item').value||0,texture:+document.getElementById('u_bodyArmor_tex').value||0},bags:{item:+document.getElementById('u_bags_item').value||0,texture:+document.getElementById('u_bags_tex').value||0},hands:{item:+document.getElementById('u_hands_item').value||0,texture:+document.getElementById('u_hands_tex').value||0},legs:{item:+document.getElementById('u_legs_item').value||0,texture:+document.getElementById('u_legs_tex').value||0},shoes:{item:+document.getElementById('u_shoes_item').value||0,texture:+document.getElementById('u_shoes_tex').value||0},decals:{item:+document.getElementById('u_decals_item').value||0,texture:+document.getElementById('u_decals_tex').value||0},hd:+document.getElementById('u_hd').value||0};uniforms.push(u);D.s('uniforms',uniforms);go('uniforms');toast(t('uniformSaved'))};if(imgFile){compressImage(imgFile,800,0.6).then(save).catch(()=>save(''))}else{save('')}}
+function editUniformModal(id){const u=D.g('uniforms').find(x=>x.id===id);if(!u)return;const ranks=D.g('ranks');const parts=['scarf','jackets','shirts','bodyArmor','bags','hands','legs','shoes','decals'];const partLabels=[t('scarf'),t('jackets'),t('shirts'),t('bodyArmor'),t('bags'),t('hands'),t('legs'),t('shoes'),t('decals')];document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px;max-height:85vh;overflow-y:auto"><h2>${t('editUniform')}</h2><form onsubmit="updateUniform(event,${id})">
+  ${u.image?`<div style="text-align:center;margin-bottom:12px"><img src="${u.image}" style="max-height:150px;border-radius:8px"></div>`:''}
+  <div class="form-group"><label>${lang==='ar'?'صورة اللبس':'Uniform Image'}</label><input type="file" class="form-input" id="u_image" accept="image/*"></div>
+  <div class="form-group"><label>${t('rank')}</label><select class="form-input" id="u_rank">${ranks.filter(r=>r.id!=='pending').map(r=>`<option value="${r.id}" ${r.id===u.rankId?'selected':''}>${r.name}</option>`).join('')}</select></div>
+  ${parts.map((p,i)=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><div class="form-group"><label>${partLabels[i]} - Item</label><input type="number" class="form-input" id="u_${p}_item" value="${u[p]?.item||0}"></div><div class="form-group"><label>${partLabels[i]} - Texture</label><input type="number" class="form-input" id="u_${p}_tex" value="${u[p]?.texture||0}"></div></div>`).join('')}
+  <div class="form-group"><label>HD Setting</label><input type="number" class="form-input" id="u_hd" value="${u.hd||0}"></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('save')}</button></div></form></div></div>`}
+function updateUniform(e,id){e.preventDefault();const uniforms=D.g('uniforms');const i=uniforms.findIndex(x=>x.id===id);const parts=['scarf','jackets','shirts','bodyArmor','bags','hands','legs','shoes','decals'];uniforms[i].rankId=document.getElementById('u_rank').value;const imgFile=document.getElementById('u_image')?.files[0];const doSave=()=>{parts.forEach(p=>{uniforms[i][p]={item:+document.getElementById('u_'+p+'_item').value||0,texture:+document.getElementById('u_'+p+'_tex').value||0}});uniforms[i].hd=+document.getElementById('u_hd').value||0;D.s('uniforms',uniforms);document.getElementById('modal').innerHTML='';go('uniforms');toast(t('uniformSaved'))};if(imgFile){compressImage(imgFile,800,0.6).then(function(img){uniforms[i].image=img;doSave()}).catch(doSave)}else{doSave()}}
+function delUniform(id){if(!confirm(lang==='ar'?'حذف؟':'Delete?'))return;if(D.s('uniforms',D.g('uniforms').filter(u=>u.id!==id))===false)return;go('uniforms');toast(t('uniformDeleted'))}
+
+function pAnns(){
+  const anns=D.g('anns'),u=cu();
+  const k=u?R(u.rank):null;const cm=k&&(k.perms.includes('manage_anns')||k.perms.includes('all'));
+  return `<div class="section fade-up"><div class="section-header"><div class="section-title">${t('newsTitle')}</div>${cm?`<button class="btn btn-glow btn-sm" onclick="addAnnModal()">+ ${t('add')}</button>`:''}</div>
+  ${anns.length===0?`<div class="empty"><div class="e-icon">[!]</div><p>${lang==='ar'?'لا توجد إعلانات':'No announcements'}</p></div>`:anns.map(a=>`<div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:start"><div><h3 style="font-size:1.1rem;margin-bottom:4px">${a.t}</h3><div style="font-size:.8rem;color:var(--text3)">${a.date} by ${a.by}</div></div>${cm?`<div class="action-btns"><button class="btn btn-sm btn-ghost" onclick="editAnnModal(${a.id})">${t('edit')}</button><button class="btn btn-sm btn-danger" onclick="delAnn(${a.id})">${t('delete')}</button></div>`:''}</div><p style="margin-top:12px;color:var(--text2);line-height:1.8">${a.d}</p></div>`).join('')}</div>`;
+}
+
+function addAnnModal(){document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()"><h2>${lang==='ar'?'إضافة إعلان':'Add Announcement'}</h2><form onsubmit="addAnn(event)"><div class="form-group"><label>${lang==='ar'?'العنوان':'Title'}</label><input type="text" class="form-input" id="mAT" required></div><div class="form-group"><label>${lang==='ar'?'المحتوى':'Content'}</label><textarea class="form-input" id="mAD" rows="5" required></textarea></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${lang==='ar'?'نشر':'Publish'}</button></div></form></div></div>`}
+function addAnn(e){e.preventDefault();const u=cu();const anns=D.g('anns');anns.unshift({id:Date.now(),t:document.getElementById('mAT').value,d:document.getElementById('mAD').value,date:new Date().toISOString().split('T')[0],by:u.name});if(D.s('anns',anns)===false)return;document.getElementById('modal').innerHTML='';go('anns');toast(lang==='ar'?'تم النشر':'Published')}
+function editAnnModal(id){const a=D.g('anns').find(x=>x.id===id);document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()"><h2>${t('edit')} ${lang==='ar'?'الإعلان':'Announcement'}</h2><form onsubmit="saveAnn(event,${id})"><div class="form-group"><label>${lang==='ar'?'العنوان':'Title'}</label><input type="text" class="form-input" id="mAT" value="${a.t}" required></div><div class="form-group"><label>${lang==='ar'?'المحتوى':'Content'}</label><textarea class="form-input" id="mAD" rows="5" required>${a.d}</textarea></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('save')}</button></div></form></div></div>`}
+function saveAnn(e,id){e.preventDefault();const anns=D.g('anns');const i=anns.findIndex(x=>x.id===id);anns[i].t=document.getElementById('mAT').value;anns[i].d=document.getElementById('mAD').value;if(D.s('anns',anns)===false)return;document.getElementById('modal').innerHTML='';go('anns');toast(lang==='ar'?'تم التحديث':'Updated')}
+function delAnn(id){if(!confirm(lang==='ar'?'حذف؟':'Delete?'))return;if(D.s('anns',D.g('anns').filter(a=>a.id!==id))===false)return;go('anns');toast(lang==='ar'?'تم الحذف':'Deleted')}
+
+let at='overview';
+function pAdmin(){
+  const u=cu();const k=R(u.rank);const p=k.perms;
+  const all=p.includes('all');const mu=all||p.includes('manage_users')||p.includes('promote');
+  const ma=all||p.includes('manage_apps');const ml=all||p.includes('manage_laws');
+  const ms=all||p.includes('manage_settings');
+  return `<div class="layout"><div class="sidebar">
+  <div class="sidebar-label">${t('adminPanel')}</div>
+  <a class="sidebar-link ${at==='overview'?'active':''}" onclick="saTab('overview')"># ${t('overview')}</a>
+  ${mu?`<a class="sidebar-link ${at==='users'?'active':''}" onclick="saTab('users')">U ${lang==='ar'?'المستخدمون':'Users'}</a>`:''}
+  ${ma?`<a class="sidebar-link ${at==='apps'?'active':''}" onclick="saTab('apps')">A ${t('applications')}</a>`:''}
+  ${all?`<a class="sidebar-link ${at==='ranks'?'active':''}" onclick="saTab('ranks')">R ${t('ranks')}</a>`:''}
+  ${all?`<a class="sidebar-link ${at==='perms'?'active':''}" onclick="saTab('perms')">* ${t('responsibilities')}</a>`:''}
+  ${mu?`<a class="sidebar-link ${at==='promote'?'active':''}" onclick="saTab('promote')">^ ${lang==='ar'?'ترقية':'Promote'}</a>`:''}
+  ${ml?`<a class="sidebar-link ${at==='laws'?'active':''}" onclick="saTab('laws')">L ${t('laws')}</a>`:''}
+  ${ml?`<a class="sidebar-link ${at==='uniforms'?'active':''}" onclick="saTab('uniforms')">U ${t('uniforms')}</a>`:''}
+  ${ml?`<a class="sidebar-link ${at==='vehicles'?'active':''}" onclick="saTab('vehicles')">V ${t('vehicles')}</a>`:''}
+  ${all?`<a class="sidebar-link ${at==='questions'?'active':''}" onclick="saTab('questions')">? ${t('questions')}</a>`:''}
+  ${all?`<a class="sidebar-link ${at==='logs'?'active':''}" onclick="saTab('logs')">% ${lang==='ar'?'السجلات':'Logs'}</a>`:''}
+  ${ms?`<a class="sidebar-link ${at==='settings'?'active':''}" onclick="saTab('settings')">S ${lang==='ar'?'الإعدادات':'Settings'}</a>`:''}
+  </div><div class="layout-main" id="aC">${aTab()}</div></div>`;
+}
+function saTab(t){at=t;page()}
+function aTab(){
+  const u=cu();const k=R(u.rank);const p=k.perms;const all=p.includes('all');
+  const mu=all||p.includes('manage_users')||p.includes('promote');
+  const ma=all||p.includes('manage_apps');const ml=all||p.includes('manage_laws');
+  const ms=all||p.includes('manage_settings');
+  if(at==='users'&&!mu)return aoOverview();if(at==='apps'&&!ma)return aoOverview();
+  if(at==='ranks'&&!all)return aoOverview();if(at==='perms'&&!all)return aoOverview();
+  if(at==='promote'&&!mu)return aoOverview();if(at==='laws'&&!ml)return aoOverview();
+  if(at==='uniforms'&&!ml)return aoOverview();if(at==='vehicles'&&!ml)return aoOverview();
+  if(at==='questions'&&!all)return aoOverview();if(at==='settings'&&!ms)return aoOverview();if(at==='logs'&&!all)return aoOverview();
+  switch(at){
+    case 'overview':return aoOverview();case 'users':return aoUsers();case 'apps':return aoApps();
+    case 'ranks':return aoRanks();case 'perms':return aoPerms();case 'promote':return aoPromote();
+    case 'laws':return aoLaws();case 'uniforms':return aoUniforms();case 'vehicles':return aoVehicles();case 'questions':return aoQuestions();case 'logs':return aoLogs();case 'settings':return aoSettings();default:return aoOverview();
+  }
+}
+
+function aoOverview(){
+  const users=D.g('users').filter(u=>!u.guest),apps=D.g('apps'),laws=D.g('laws'),ranks=D.g('ranks');
+  return `<div class="section-header"><div class="section-title">${t('overview')}</div></div>
+  <div class="dash-stats">
+    <div class="dash-stat"><div class="ds-icon" style="background:rgba(79,195,247,.08);color:var(--accent)">${lang==='ar'?'ع':'U'}</div><div class="ds-val">${users.length}</div><div class="ds-label">${t('members2')}</div></div>
+    <div class="dash-stat"><div class="ds-icon" style="background:rgba(102,187,106,.08);color:var(--success)">${lang==='ar'?'م':'V'}</div><div class="ds-val">${users.filter(u=>u.status==='ok').length}</div><div class="ds-label">${t('approved')}</div></div>
+    <div class="dash-stat"><div class="ds-icon" style="background:rgba(255,167,38,.08);color:var(--warn)">${lang==='ar'?'ق':'~'}</div><div class="ds-val">${apps.filter(a=>a.status==='pending').length}</div><div class="ds-label">${t('pending')}</div></div>
+    <div class="dash-stat"><div class="ds-icon" style="background:rgba(255,213,79,.08);color:var(--gold)">${lang==='ar'?'ن':'L'}</div><div class="ds-val">${laws.length}</div><div class="ds-label">${t('activeLaws')}</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div><div class="section-title" style="font-size:.9rem;margin-bottom:12px">${lang==='ar'?'آخر الطلبات':'Latest Applications'}</div><div class="table-wrap"><table><thead><tr><th>${lang==='ar'?'المستخدم':'User'}</th><th>${lang==='ar'?'الحالة':'Status'}</th></tr></thead><tbody>${apps.slice(-5).reverse().map(a=>`<tr><td>${a.uname}</td><td><span class="status-badge s-${a.status==='pending'?'pending':a.status==='ok'?'active':'rejected'}">${a.status}</span></td></tr>`).join('')||`<tr><td colspan="2" class="empty">${lang==='ar'?'لا يوجد':'None'}</td></tr>`}</tbody></table></div></div>
+  <div><div class="section-title" style="font-size:.9rem;margin-bottom:12px">${t('ranks')}</div><div class="table-wrap"><table><thead><tr><th>${t('ranks')}</th><th>${lang==='ar'?'العدد':'Count'}</th></tr></thead><tbody>${ranks.map(r=>`<tr><td><span class="rank-badge ${bc(r.id)}" style="background:${r.color}20;color:${r.color}">${r.name}</span></td><td>${users.filter(u=>u.rank===r.id).length}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+}
+
+function aoUsers(){
+  const users=D.g('users'),ranks=D.g('ranks');
+  const me=cu();
+  const canEdit=isLeader(me)||hasP(me,'manage_users');
+  const canPromote=isLeader(me)||hasP(me,'promote');
+  return `<div class="section-header"><div class="section-title">${lang==='ar'?'إدارة المستخدمين':'Manage Users'} (${users.length})</div><div style="display:flex;gap:8px"><input type="text" class="form-input" id="sUser" placeholder="${t('search')}" oninput="sUser()" style="width:200px"><input type="text" class="form-input" id="sDiscord" placeholder="${lang==='ar'?'بحث بالديسكورد':'Search Discord ID'}" oninput="sUser()" style="width:200px"></div></div>
+  <div class="table-wrap"><table><thead><tr><th>${lang==='ar'?'المستخدم':'User'}</th><th>${t('email')}</th><th>${t('discord')}</th><th>${t('callSign')}</th><th>${t('ranks')}</th><th>${lang==='ar'?'الحالة':'Status'}</th><th>${lang==='ar'?'التاريخ':'Date'}</th>${(canEdit||canPromote)?`<th>${lang==='ar'?'إجراءات':'Actions'}</th>`:''}</tr></thead><tbody id="uBody">${users.map(u=>{const k=R(u.rank);const ci=ranks.findIndex(r=>r.id===u.rank);const cp=canPromote&&ci>0,cd=canPromote&&ci<ranks.length-1;return `<tr data-s="${u.name} ${u.email} ${u.discord||''} ${u.callSign||''}"><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar">${u.name.charAt(0)}</div><span style="font-weight:700">${u.name}</span></div></td><td style="color:var(--text3)">${u.email}</td><td style="color:var(--text3)">${u.discord||'-'}</td><td style="color:var(--accent);font-family:Orbitron,sans-serif;font-size:.8rem">${u.callSign||'-'}</td><td><span class="rank-badge ${bc(u.rank)}" style="background:${k.color}20;color:${k.color}">${k.name}</span></td><td><span class="status-badge s-${u.status==='ok'?'active':u.status==='pending'?'pending':'rejected'}">${u.status==='ok'?t('active'):u.status==='pending'?t('pending'):t('rejected')}</span></td><td style="color:var(--text3);font-size:.75rem">${u.date||'-'}</td>${(canEdit||canPromote)?`<td><div class="action-btns">${canEdit?`<button class="btn btn-sm btn-ghost" onclick="viewUserModal('${u.id}')">${lang==='ar'?'عرض':'View'}</button>`:''}${cp?`<button class="btn btn-sm btn-success" onclick="promUser('${u.id}')">^</button>`:''}${cd?`<button class="btn btn-sm btn-warn" onclick="demUser('${u.id}')">v</button>`:''}${canEdit?`<button class="btn btn-sm btn-ghost" onclick="editUserModal('${u.id}')">${t('edit')}</button>`:''}${canEdit&&u.id!=='admin'?`<button class="btn btn-sm btn-danger" onclick="delUser('${u.id}')">X</button>`:''}</div></td>`:''}</tr>`}).join('')}</tbody></table></div>`;
+}
+
+function viewUserModal(uid){
+  const u=D.g('users').find(x=>x.id===uid);if(!u)return;
+  const k=R(u.rank);const apps=D.g('apps').filter(a=>a.uid===uid);
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:500px">
+    <div style="text-align:center;margin-bottom:20px"><div class="avatar" style="width:70px;height:70px;font-size:1.8rem;margin:0 auto 10px">${u.name.charAt(0)}</div><h2>${u.name}</h2><div style="color:${k.color};margin-top:4px">${k.name}</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <div style="padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:4px">${t('email')}</div><div style="font-size:.9rem">${u.email}</div></div>
+      <div style="padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:4px">${t('discord')}</div><div style="font-size:.9rem">${u.discord||'-'}</div></div>
+      <div style="padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:4px">${t('callSign')}</div><div style="font-size:.9rem;color:var(--accent)">${u.callSign||'-'}</div></div>
+      <div style="padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:4px">${lang==='ar'?'الحالة':'Status'}</div><div style="font-size:.9rem"><span class="status-badge s-${u.status==='ok'?'active':u.status==='pending'?'pending':'rejected'}">${u.status==='ok'?t('active'):u.status==='pending'?t('pending'):t('rejected')}</span></div></div>
+      <div style="padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:4px">${lang==='ar'?'تاريخ التسجيل':'Registered'}</div><div style="font-size:.9rem">${u.date||'-'}</div></div>
+      <div style="padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:4px">${lang==='ar'?'نوع الحساب':'Account'}</div><div style="font-size:.9rem">${u.guest?(lang==='ar'?'زائر':'Guest'):(lang==='ar'?'عضو':'Member')}</div></div>
+    </div>
+    ${apps.length>0?`<div style="margin-bottom:16px"><div style="font-size:.8rem;color:var(--text3);margin-bottom:8px">${t('applications')} (${apps.length})</div><div style="display:flex;flex-wrap:wrap;gap:6px">${apps.map(a=>`<span class="status-badge s-${a.status==='pending'?'pending':a.status==='ok'?'active':'rejected'}" style="font-size:.7rem">#${a.id} ${a.status}</span>`).join('')}</div></div>`:''}
+    <div style="padding:12px;background:var(--bg2);border-radius:8px;margin-bottom:16px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:4px">${lang==='ar'?'الصلاحيات':'Permissions'}</div><div style="font-size:.8rem;color:var(--accent)">${u.perms?u.perms.join(', '):k.perms.join(', ')}</div></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button class="btn btn-glow" onclick="document.getElementById('modal').innerHTML='';editUserModal('${u.id}')">${t('edit')}</button></div>
+  </div></div>`;
+}
+function sUser(){
+  const q=document.getElementById('sUser')?.value?.toLowerCase()||'';
+  const dq=document.getElementById('sDiscord')?.value?.toLowerCase()||'';
+  document.querySelectorAll('#uBody tr').forEach(r=>{
+    const s=r.dataset.s.toLowerCase();
+    const matchQ=!q||s.includes(q);
+    const matchDq=!dq||s.includes(dq);
+    r.style.display=(matchQ&&matchDq)?'':'none';
+  });
+}
+
+function editUserModal(uid){
+  const u=D.g('users').find(x=>x.id===uid),ranks=D.g('ranks');
+  const me=cu();
+  if(!me||!isLeader(me)){toast(lang==='ar'?'لا تملك صلاحية':'No permission','err');return}
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px"><h2>${t('edit')} ${lang==='ar'?'المستخدم':'User'}</h2><form onsubmit="saveUser(event,'${uid}')">
+  <div class="form-group"><label>${t('name')}</label><input type="text" class="form-input" id="eN" value="${u.name}" required></div>
+  <div class="form-group"><label>${t('email')}</label><input type="email" class="form-input" id="eE" value="${u.email}" required></div>
+  <div class="form-group"><label>${t('discord')}</label><input type="text" class="form-input" id="eD" value="${u.discord||''}"></div>
+  <div class="form-group"><label>${t('callSign')}</label><input type="text" class="form-input" id="eCS" value="${u.callSign||''}"></div>
+  <div class="form-group"><label>${t('ranks')}</label><select class="form-input" id="eR">${ranks.filter(r=>r.id!=='pending').map(r=>`<option value="${r.id}" ${r.id===u.rank?'selected':''}>${r.name}</option>`).join('')}</select></div>
+  <div class="form-group"><label>${lang==='ar'?'الحالة':'Status'}</label><select class="form-input" id="eS"><option value="ok" ${u.status==='ok'?'selected':''}>${t('active')}</option><option value="pending" ${u.status==='pending'?'selected':''}>${t('pending')}</option><option value="rejected" ${u.status==='rejected'?'selected':''}>${t('rejected')}</option></select></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('save')}</button></div></form></div></div>`;
+}
+function saveUser(e,uid){e.preventDefault();const me=cu();if(!me||!isLeader(me)){toast(lang==='ar'?'لا تملك صلاحية':'No permission','err');return}const users=D.g('users');const i=users.findIndex(u=>u.id===uid);const old={...users[i]};users[i]={...users[i],name:document.getElementById('eN').value,email:document.getElementById('eE').value,discord:document.getElementById('eD').value,callSign:document.getElementById('eCS').value,rank:document.getElementById('eR').value,status:document.getElementById('eS').value};if(D.s('users',users)===false)return;addLog('edit',users[i].name,lang==='ar'?'تعديل بيانات مستخدم':'User edited');const c=cu();if(c&&c.id===uid)su(users[i]);document.getElementById('modal').innerHTML='';go('admin');toast(lang==='ar'?'تم التحديث':'Updated')}
+function delUser(uid){const me=cu();if(!me||!isLeader(me)){toast(lang==='ar'?'لا تملك صلاحية':'No permission','err');return}if(!confirm(lang==='ar'?'حذف؟':'Delete?'))return;const u=D.g('users').find(x=>x.id===uid);if(D.s('users',D.g('users').filter(u=>u.id!==uid))===false)return;addLog('delete',u?u.name:'Unknown',lang==='ar'?'حذف مستخدم':'User deleted');go('admin');toast(lang==='ar'?'تم الحذف':'Deleted')}
+function promUser(uid){const me=cu();if(!me||!isLeader(me)){toast(lang==='ar'?'لا تملك صلاحية':'No permission','err');return}const users=D.g('users'),ranks=D.g('ranks');const i=users.findIndex(u=>u.id===uid);const ci=ranks.findIndex(r=>r.id===users[i].rank);if(ci>0){const nr=ranks[ci-1];const oldRank=R(users[i].rank).name;users[i].rank=nr.id;D.s('users',users);addLog('promote',users[i].name,oldRank+' -> '+nr.name);const c=cu();if(c&&c.id===uid)su(users[i]);go('admin');toast((lang==='ar'?'تمت الترقية إلى ':'Promoted to ')+nr.name)}}
+function demUser(uid){const me=cu();if(!me||!isLeader(me)){toast(lang==='ar'?'لا تملك صلاحية':'No permission','err');return}const users=D.g('users'),ranks=D.g('ranks');const i=users.findIndex(u=>u.id===uid);const ci=ranks.findIndex(r=>r.id===users[i].rank);if(ci<ranks.length-1){const nr=ranks[ci+1];const oldRank=R(users[i].rank).name;users[i].rank=nr.id;D.s('users',users);addLog('demote',users[i].name,oldRank+' -> '+nr.name);const c=cu();if(c&&c.id===uid)su(users[i]);go('admin');toast((lang==='ar'?'تمت التنزيل إلى ':'Demoted to ')+nr.name)}}
+
+function aoApps(){
+  const apps=D.g('apps');
+  const pending=apps.filter(a=>a.status==='pending');
+  const ok=apps.filter(a=>a.status==='ok');
+  const rejected=apps.filter(a=>a.status==='rejected');
+  return `<div class="section-header"><div class="section-title">${t('applications')}</div></div>
+  ${apps.length===0?`<div class="empty"><div class="e-icon">[A]</div><p>${lang==='ar'?'لا توجد طلبات':'No applications'}</p></div>`:
+  `<div class="tabs" id="aTabs"><button class="tab active" onclick="fApp('pending',this)">${t('pending')} (${pending.length})</button><button class="tab" onclick="fApp('ok',this)">${t('approved')} (${ok.length})</button><button class="tab" onclick="fApp('rejected',this)">${t('rejected')} (${rejected.length})</button><button class="tab" onclick="fApp('all',this)">${lang==='ar'?'الكل':'All'} (${apps.length})</button></div>
+  <div id="aList">${apps.map(a=>`<div class="app-card" data-st="${a.status}" style="margin-bottom:16px;padding:20px;${a.status!=='pending'?'opacity:.6':''}">
+    <div class="app-card-top" style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="avatar" style="width:40px;height:40px;font-size:1rem">${a.uname?a.uname.charAt(0):'?'}</div>
+        <div>
+          <h3 style="margin-bottom:2px">${a.uname||'Unknown'}</h3>
+          <div style="font-size:.75rem;color:var(--text3)">${a.date}</div>
+        </div>
+      </div>
+      <span class="status-badge s-${a.status==='pending'?'pending':a.status==='ok'?'active':'rejected'}">${a.status==='pending'?t('pending'):a.status==='ok'?t('approved'):t('rejected')}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px">
+      <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('name')}</div><div style="font-size:.85rem;font-weight:700">${a.answers?.name||a.uname||'-'}</div></div>
+      <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('email')}</div><div style="font-size:.85rem">${a.email||'-'}</div></div>
+      <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('discord')}</div><div style="font-size:.85rem">${a.discord||'-'}</div></div>
+      <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('callSign')}</div><div style="font-size:.85rem;color:var(--accent)">${a.cs||'-'}</div></div>
+    </div>
+    ${a.answers?.title?`<div style="margin-bottom:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('whatRequest')}</div><div style="font-size:.95rem;font-weight:700;color:var(--text1)">${a.answers.title}</div></div>`:''}
+    ${a.answers?.description?`<div style="margin-bottom:12px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('describeRequest')}</div><div style="font-size:.85rem;color:var(--text2);padding:12px;background:var(--bg2);border-radius:8px">${a.answers.description}</div></div>`:''}
+    ${a.answers?.rpName?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('rpName')}</div><div style="font-size:.85rem">${a.answers.rpName}</div></div>
+      <div style="background:var(--bg2);padding:10px;border-radius:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('rpAge')}</div><div style="font-size:.85rem">${a.answers.rpAge||'-'}</div></div>
+    </div>`:''}
+    ${a.answers?.exp?`<div style="margin-bottom:8px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('experience')}</div><div style="font-size:.85rem;color:var(--text2)">${a.answers.exp}</div></div>`:''}
+    ${a.answers?.charDesc?`<div style="margin-bottom:12px"><div style="font-size:.7rem;color:var(--text3);margin-bottom:2px">${t('charDesc')}</div><div style="font-size:.85rem;color:var(--text2)">${a.answers.charDesc}</div></div>`:''}
+    ${a.status==='pending'?`<div style="display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)"><button class="btn btn-sm btn-success" onclick="hApp(${a.id},'ok')">${lang==='ar'?'قبول':'Approve'}</button><button class="btn btn-sm btn-danger" onclick="hApp(${a.id},'rejected')">${lang==='ar'?'رفض':'Reject'}</button><button class="btn btn-sm btn-ghost" onclick="delApp(${a.id})" style="margin-right:auto">${lang==='ar'?'حذف':'Delete'}</button></div>`:`<div style="display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)"><button class="btn btn-sm btn-ghost" onclick="delApp(${a.id})">${lang==='ar'?'حذف':'Delete'}</button></div>`}</div>`).join('')}</div>`}`;
+}
+function fApp(s,b){document.querySelectorAll('#aTabs .tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');document.querySelectorAll('#aList .app-card').forEach(c=>{c.style.display=(s==='all'||c.dataset.st===s)?'':'none'})}
+function delApp(id){if(!confirm(lang==='ar'?'حذف الطلب؟':'Delete application?'))return;const a=D.g('apps').find(x=>x.id===id);const apps=D.g('apps').filter(a=>a.id!==id);if(D.s('apps',apps)===false)return;addLog('delete',a?a.uname:'Unknown',lang==='ar'?'حذف طلب':'Application deleted');go('admin');toast(lang==='ar'?'تم الحذف':'Deleted')}
+function showApproveModal(appId){
+  const ranks=D.g('ranks').filter(r=>r.id!=='pending');
+  const sorted=ranks.sort((a,b)=>a.lv-b.lv);
+  document.getElementById('approveModalBody').innerHTML=`
+    <h3 style="margin-bottom:16px;text-align:center">${lang==='ar'?'اختر الرتبة المناسبة للعضو':'Choose rank for this member'}</h3>
+    <select id="approveRankSel" class="form-input" style="margin-bottom:16px;font-size:1rem;padding:12px">
+      <option value="">${lang==='ar'?'-- اختر رتبة --':'-- Select Rank --'}</option>
+      ${sorted.map(r=>`<option value="${r.id}">${r.name} (Lv${r.lv})</option>`).join('')}
+    </select>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-sm btn-secondary" onclick="closeModal('approveModal')">${lang==='ar'?'إلغاء':'Cancel'}</button>
+      <button class="btn btn-sm btn-success" id="confirmApproveBtn" onclick="doApprove(${appId})">${lang==='ar'?'تأكيد الموافقة':'Confirm Approval'}</button>
+    </div>`;
+  document.getElementById('approveModal').classList.add('active');
+}
+function doApprove(appId){
+  const rank=document.getElementById('approveRankSel').value;
+  if(!rank){toast(lang==='ar'?'اختر رتبة أولاً':'Select a rank first','err');return}
+  hApp(appId,'ok',rank);
+}
+function hApp(id,st,rank){
+  const apps=D.g('apps');const i=apps.findIndex(a=>a.id===id);apps[i].status=st;D.s('apps',apps);
+  addLog(st==='ok'?'approve':'reject',apps[i].uname,st==='ok'?(lang==='ar'?'قبول طلب':'Application approved'):(lang==='ar'?'رفض طلب':'Application rejected'));
+  if(st==='ok'||st==='rejected'){
+    const notifs=D.g('notifs');
+    notifs.push({id:Date.now(),uid:apps[i].uid,type:st==='ok'?'accepted':'rejected',msg:st==='ok'?t('notifAccepted'):t('notifRejected'),rank:'',date:new Date().toISOString(),read:false});
+    D.s('notifs',notifs);
+    updateNotifBadge();
+  }
+  closeModal('approveModal');
+  go('admin');
+  toast(st==='ok'?(lang==='ar'?'تم القبول!':'Approved!'):(lang==='ar'?'تم الرفض!':'Rejected!'));
+}
+
+function aoPerms(){
+  const users=D.g('users').filter(u=>!u.guest),ranks=D.g('ranks');
+  const au=users.filter(u=>{const r=ranks.find(x=>x.id===u.rank);return r&&(r.perms.includes('dashboard')||r.perms.includes('manage_users'))});
+  const ap=[{id:'manage_users',n:lang==='ar'?'المستخدمون':'Users',i:'[U]'},{id:'manage_ranks',n:t('ranks'),i:'[+]'},{id:'manage_laws',n:t('laws'),i:'[L]'},{id:'manage_apps',n:t('applications'),i:'[A]'},{id:'manage_anns',n:t('news'),i:'[N]'},{id:'promote',n:lang==='ar'?'ترقية':'Promote',i:'[^]'},{id:'dashboard',n:lang==='ar'?'لوحة التحكم':'Dashboard',i:'[#]'},{id:'manage_settings',n:lang==='ar'?'الإعدادات':'Settings',i:'[S]'}];
+  return `<div class="section-header"><div class="section-title">${lang==='ar'?'صلاحيات الوصول':'Access Permissions'}</div></div>
+  <div style="margin-bottom:30px"><div class="section-title" style="font-size:.9rem;margin-bottom:12px">${lang==='ar'?'دخول لوحة التحكم':'Dashboard Access'}</div><div class="table-wrap"><table><thead><tr><th>${lang==='ar'?'المستخدم':'User'}</th><th>${t('ranks')}</th><th>${lang==='ar'?'الدخول':'Access'}</th><th>${lang==='ar'?'الحالة':'Status'}</th></tr></thead><tbody>${au.map(u=>{const k=R(u.rank);return `<tr><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar">${u.name.charAt(0)}</div><div><div style="font-weight:700">${u.name}</div><div style="font-size:.7rem;color:var(--text3)">${u.email}</div></div></div></td><td><span class="rank-badge ${bc(u.rank)}" style="background:${k.color}20;color:${k.color}">${k.name}</span></td><td style="color:var(--text3)">${k.perms.includes('manage_users')?(lang==='ar'?'دخول كامل':'Full Access'):(lang==='ar'?'عرض فقط':'View Only')}</td><td><span class="status-badge s-active">* ${t('active')}</span></td></tr>`}).join('')||`<tr><td colspan="4" class="empty">${lang==='ar'?'لا يوجد':'None'}</td></tr>`}</tbody></table></div></div>
+  <div><div class="section-title" style="font-size:.9rem;margin-bottom:12px">${lang==='ar'?'مصفوفة الصلاحيات':'Rank Permissions Matrix'}</div><div class="table-wrap"><table><thead><tr><th>${t('ranks')}</th>${ap.map(p=>`<th style="font-size:.65rem">${p.i}</th>`).join('')}</tr></thead><tbody>${ranks.map(r=>`<tr><td><span class="rank-badge ${bc(r.id)}" style="background:${r.color}20;color:${r.color}">${r.name}</span></td>${ap.map(p=>`<td style="text-align:center">${r.perms.includes(p.id)||r.perms.includes('all')?'<span style="color:var(--success)">+</span>':'<span style="color:var(--danger)">-</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function aoPromote(){
+  const users=D.g('users').filter(u=>!u.guest),ranks=D.g('ranks').filter(r=>r.id!=='pending');
+  return `<div class="section-header"><div class="section-title">${lang==='ar'?'ترقية الأعضاء':'Promote Members'}</div></div>
+  <div style="margin-bottom:30px"><div class="section-title" style="font-size:.9rem;margin-bottom:12px">${lang==='ar'?'شجرة الرتب':'Rank Tree'}</div><div style="display:flex;flex-direction:column;gap:6px;max-width:500px">${ranks.map((r,i)=>{const mc=users.filter(u=>u.rank===r.id).length;return `<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:8px;border-right:3px solid ${r.color}"><div style="flex:1"><div style="font-weight:700;color:${r.color};font-family:Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:1px">${r.name}</div><div style="font-size:.75rem;color:var(--text3)">${lang==='ar'?'مستوى':'Level'} ${r.lv} | ${mc} ${lang==='ar'?'أعضاء':'users'}</div></div>${i<ranks.length-1?'<span style="color:var(--text3)">↓</span>':''}</div>`}).join('')}</div></div>
+  <div><div class="section-title" style="font-size:.9rem;margin-bottom:12px">${lang==='ar'?'ترقية':'Actions'}</div><div class="table-wrap"><table><thead><tr><th>${lang==='ar'?'المستخدم':'User'}</th><th>${lang==='ar'?'الحالي':'Current'}</th><th>${t('promoteTo')}</th><th>${lang==='ar'?'إجراء':'Action'}</th></tr></thead><tbody>${users.map(u=>{const k=R(u.rank);return `<tr><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar">${u.name.charAt(0)}</div><div><div style="font-weight:700">${u.name}</div><div style="font-size:.7rem;color:var(--text3)">${u.callSign||''}</div></div></div></td><td><span class="rank-badge ${bc(u.rank)}" style="background:${k.color}20;color:${k.color}">${k.name}</span></td><td><select class="form-input" id="prom_${u.id}" style="width:200px;padding:6px 8px;font-size:.8rem">${ranks.map(r=>`<option value="${r.id}" ${r.id===u.rank?'selected':''}>${r.name}</option>`).join('')}</select></td><td><button class="btn btn-sm btn-glow" onclick="doPromote('${u.id}')">${t('save')}</button></td></tr>`}).join('')}</tbody></table></div></div>`;
+}
+
+function aoRanks(){
+  const ranks=D.g('ranks').filter(r=>r.id!=='pending'),users=D.g('users').filter(u=>!u.guest);
+  return `<div class="section-header"><div class="section-title">${t('ranks')}</div><button class="btn btn-glow btn-sm" onclick="addRankModal()">+ ${t('add')}</button></div>
+  <div class="rank-grid">${ranks.map(r=>`<div class="rank-card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="width:14px;height:14px;border-radius:50%;background:${r.color};flex-shrink:0"></div><h4 style="color:${r.color}">${r.name}</h4></div><div class="rc-info" style="margin-bottom:12px">${lang==='ar'?'مستوى':'Level'} ${r.lv} | ${users.filter(u=>u.rank===r.id).length} ${lang==='ar'?'أعضاء':'users'}</div>
+  <div style="margin-bottom:12px"><div style="font-size:.7rem;color:var(--accent);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-family:Rajdhani,sans-serif">${lang==='ar'?'الأقسام المسموحة':'Sections'}</div>${['laws','apps','members','announcements'].map(s=>{const on=r.sec.includes('all')||r.sec.includes(s);return `<div style="display:flex;justify-content:space-between;align-items:center;padding:2px 0;font-size:.8rem"><span style="color:${on?'var(--text2)':'var(--text3)'};${on?'':'opacity:.5'}">${{laws:t('laws'),apps:t('applications'),members:lang==='ar'?'الأعضاء':'Members',announcements:t('news')}[s]}</span><span style="color:${on?'var(--success)':'var(--danger)'};font-size:.7rem;font-weight:700">${on?'ON':'OFF'}</span></div>`}).join('')}</div>
+  <div style="display:flex;gap:6px;justify-content:center"><button class="btn btn-sm btn-ghost" onclick="editRankModal('${r.id}')">${t('edit')}</button>${r.lv>=4?`<button class="btn btn-sm btn-danger" onclick="delRank('${r.id}')">${t('delete')}</button>`:''}</div></div>`).join('')}</div>`;
+}
+
+function aoPerms(){
+  const ranks=D.g('ranks').filter(r=>r.id!=='pending');
+  const perms=[
+    {id:'dashboard',icon:'[#]',ar:'لوحة التحكم',en:'Dashboard'},
+    {id:'manage_users',icon:'[U]',ar:'إدارة الأعضاء',en:'Manage Members'},
+    {id:'manage_laws',icon:'[L]',ar:'إدارة القوانين',en:'Manage Laws'},
+    {id:'manage_apps',icon:'[A]',ar:'إدارة التقديم',en:'Manage Applications'},
+    {id:'manage_anns',icon:'[N]',ar:'إدارة الأخبار',en:'Manage News'},
+    {id:'manage_uniforms',icon:'[U]',ar:'إدارة الأزياء',en:'Manage Uniforms'},
+    {id:'promote',icon:'[^]',ar:'ترقية الأعضاء',en:'Promote Members'},
+    {id:'manage_settings',icon:'[S]',ar:'إدارة الإعدادات',en:'Manage Settings'}
+  ];
+  return `<div class="section-header"><div class="section-title">${t('responsibilities')}</div></div>
+  <div class="table-wrap"><table><thead><tr><th>${t('ranks')}</th>${perms.map(p=>`<th style="font-size:.65rem;text-align:center">${lang==='ar'?p.ar:p.en}</th>`).join('')}</tr></thead><tbody>
+  ${ranks.map(r=>{
+    return `<tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:${r.color}"></div><span style="font-weight:700;color:${r.color};font-size:.85rem">${r.name}</span></div></td>${perms.map(p=>{const on=r.perms.includes(p.id)||r.perms.includes('all');return `<td style="text-align:center"><span style="cursor:pointer;color:${on?'var(--success)':'var(--danger)'};font-weight:700;font-size:.8rem" onclick="togglePerm('${r.id}','${p.id}')">${on?'ON':'OFF'}</span></td>`}).join('')}</tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+
+function togglePerm(rankId,permId){
+  const ranks=D.g('ranks');const r=ranks.find(x=>x.id===rankId);if(!r)return;
+  if(r.perms.includes('all'))return;
+  const i=r.perms.indexOf(permId);
+  if(i>-1)r.perms.splice(i,1);else r.perms.push(permId);
+  D.s('ranks',ranks);go('admin');
+}
+
+function addRankModal(){
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px"><h2>${t('add')} ${t('ranks')}</h2><form onsubmit="addRank(event)">
+  <div class="form-group"><label>${t('name')}</label><input type="text" class="form-input" id="rN" required></div>
+  <div class="form-group"><label>${lang==='ar'?'المستوى (1= الأعلى)':'Level (1=highest)'}</label><input type="number" class="form-input" id="rLv" min="1" value="8" required></div>
+  <div class="form-group"><label>${lang==='ar'?'اللون':'Color'}</label><input type="color" class="form-input" id="rC" value="#ffffff" style="height:44px;padding:4px"></div>
+  <div class="form-group"><label>${lang==='ar'?'الأقسام':'Sections'}</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="laws" class="rSec" checked> ${t('laws')}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="apps" class="rSec"> ${t('applications')}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="members" class="rSec"> ${lang==='ar'?'الأعضاء':'Members'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="announcements" class="rSec" checked> ${t('news')}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="reports" class="rSec"> ${lang==='ar'?'التقارير':'Reports'}</label>
+  </div></div>
+  <div class="form-group"><label>${lang==='ar'?'الصلاحيات':'Permissions'}</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="dashboard" class="rPerm"> ${lang==='ar'?'لوحة التحكم':'Dashboard'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="manage_users" class="rPerm"> ${lang==='ar'?'إدارة المستخدمين':'Manage Users'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="manage_ranks" class="rPerm"> ${lang==='ar'?'إدارة الرتب':'Manage Ranks'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="manage_laws" class="rPerm"> ${lang==='ar'?'إدارة القوانين':'Manage Laws'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="manage_apps" class="rPerm"> ${lang==='ar'?'إدارة الطلبات':'Manage Apps'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="manage_anns" class="rPerm"> ${lang==='ar'?'إدارة الأخبار':'Manage News'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="promote" class="rPerm"> ${lang==='ar'?'ترقية المستخدمين':'Promote Users'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="manage_settings" class="rPerm"> ${lang==='ar'?'الإعدادات':'Settings'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="delete_users" class="rPerm"> ${lang==='ar'?'حذف المستخدمين':'Delete Users'}</label>
+  <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="edit_all" class="rPerm"> ${lang==='ar'?'تعديل الملفات':'Edit Profiles'}</label>
+  </div></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('add')}</button></div></form></div></div>`;
+}
+function addRank(e){e.preventDefault();const ranks=D.g('ranks');const sec=Array.from(document.querySelectorAll('.rSec:checked')).map(c=>c.value);const perms=Array.from(document.querySelectorAll('.rPerm:checked')).map(c=>c.value);const name=document.getElementById('rN').value;ranks.push({id:'rk_'+Date.now(),name:name,lv:parseInt(document.getElementById('rLv').value),color:document.getElementById('rC').value,sec,perms});if(D.s('ranks',ranks)===false)return;addLog('rank_edit',name,lang==='ar'?'إضافة رتبة جديدة':'New rank added');document.getElementById('modal').innerHTML='';go('admin');toast(lang==='ar'?'تمت إضافة الرتبة':'Rank added')}
+
+function editRankModal(rid){
+  const r=D.g('ranks').find(x=>x.id===rid);
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px"><h2>${t('edit')} ${t('ranks')}</h2><form onsubmit="saveRank(event,'${rid}')">
+  <div class="form-group"><label>${t('name')}</label><input type="text" class="form-input" id="rN" value="${r.name}" required></div>
+  <div class="form-group"><label>${lang==='ar'?'المستوى':'Level'}</label><input type="number" class="form-input" id="rLv" value="${r.lv}" min="1" required></div>
+  <div class="form-group"><label>${lang==='ar'?'اللون':'Color'}</label><input type="color" class="form-input" id="rC" value="${r.color}" style="height:44px;padding:4px"></div>
+  <div class="form-group"><label>${lang==='ar'?'الأقسام':'Sections'}</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${['laws','apps','members','announcements','reports'].map(s=>`<label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="${s}" class="rSec" ${r.sec.includes('all')||r.sec.includes(s)?'':''}>${{laws:t('laws'),apps:lang==='ar'?'الطلبات':'Apps',members:lang==='ar'?'الأعضاء':'Members',announcements:t('news'),reports:lang==='ar'?'التقارير':'Reports'}[s]}</label>`).join('')}</div></div>
+  <div class="form-group"><label>${lang==='ar'?'الصلاحيات':'Permissions'}</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${[{id:'dashboard',n:lang==='ar'?'لوحة التحكم':'Dashboard'},{id:'manage_users',n:lang==='ar'?'المستخدمون':'Users'},{id:'manage_ranks',n:t('ranks')},{id:'manage_laws',n:t('laws')},{id:'manage_apps',n:lang==='ar'?'الطلبات':'Apps'},{id:'manage_anns',n:t('news')},{id:'promote',n:lang==='ar'?'ترقية':'Promote'},{id:'manage_settings',n:lang==='ar'?'الإعدادات':'Settings'},{id:'delete_users',n:lang==='ar'?'حذف':'Delete'},{id:'edit_all',n:lang==='ar'?'تعديل الملفات':'Edit Profiles'}].map(p=>`<label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="${p.id}" class="rPerm" ${r.perms.includes(p.id)||r.perms.includes('all')?'':''}>${p.n}</label>`).join('')}</div></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('save')}</button></div></form></div></div>`;
+}
+function saveRank(e,rid){e.preventDefault();const ranks=D.g('ranks');const i=ranks.findIndex(r=>r.id===rid);const sec=Array.from(document.querySelectorAll('.rSec:checked')).map(c=>c.value);const perms=Array.from(document.querySelectorAll('.rPerm:checked')).map(c=>c.value);ranks[i]={...ranks[i],name:document.getElementById('rN').value,lv:parseInt(document.getElementById('rLv').value),color:document.getElementById('rC').value,sec,perms};if(D.s('ranks',ranks)===false)return;addLog('rank_edit',ranks[i].name,lang==='ar'?'تعديل رتبة':'Rank edited');document.getElementById('modal').innerHTML='';go('admin');toast(lang==='ar'?'تم تحديث الرتبة':'Rank updated')}
+function delRank(rid){if(!confirm(lang==='ar'?'حذف؟':'Delete?'))return;const r=D.g('ranks').find(x=>x.id===rid);if(D.s('ranks',D.g('ranks').filter(r=>r.id!==rid))===false)return;addLog('rank_edit',r?r.name:'Unknown',lang==='ar'?'حذف رتبة':'Rank deleted');go('admin');toast(lang==='ar'?'تم الحذف':'Deleted')}
+
+function aoLaws(){
+  const laws=D.g('laws');
+  return `<div class="section-header"><div class="section-title">${t('lawsTitle')}</div><button class="btn btn-glow btn-sm" onclick="addLawModal()">+ ${t('add')}</button></div>
+  <div class="table-wrap"><table><thead><tr><th>#</th><th>${lang==='ar'?'العنوان':'Title'}</th><th>${lang==='ar'?'الوصف':'Description'}</th><th>${lang==='ar'?'الفئة':'Category'}</th><th>${lang==='ar'?'إجراءات':'Actions'}</th></tr></thead><tbody>${laws.map((l,i)=>`<tr><td>${i+1}</td><td style="font-weight:700">${l.t}</td><td style="color:var(--text3);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.d}</td><td><span class="rank-badge" style="background:rgba(79,195,247,.08);color:var(--accent)">${l.cat}</span></td><td><div class="action-btns"><button class="btn btn-sm btn-ghost" onclick="editLawModal(${l.id})">${t('edit')}</button><button class="btn btn-sm btn-danger" onclick="delLaw(${l.id})">${t('delete')}</button></div></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function aoUniforms(){
+  const uniforms=D.g('uniforms'),ranks=D.g('ranks');
+  const parts=['scarf','jackets','shirts','bodyArmor','bags','hands','legs','shoes','decals'];
+  return `<div class="section-header"><div class="section-title">${t('uniforms')}</div><button class="btn btn-glow btn-sm" onclick="addUniformModal()">+ ${t('addUniform')}</button></div>
+  ${uniforms.length===0?`<div class="empty"><div class="e-icon">[U]</div><p>${lang==='ar'?'لا توجد أزياء':'No uniforms yet'}</p></div>`:
+  `<div class="table-wrap"><table><thead><tr><th>${t('rank')}</th>${parts.map(p=>`<th style="font-size:.7rem">${t(p)}</th>`).join('')}<th>HD</th><th>${lang==='ar'?'إجراءات':'Actions'}</th></tr></thead><tbody>${uniforms.map(u=>{
+    const rk=ranks.find(r=>r.id===u.rankId);
+    return `<tr><td><span class="rank-badge" style="background:${rk?rk.color+'20':'#33320'};color:${rk?rk.color:'#999'}">${rk?rk.name:u.rankId}</span></td>
+    ${parts.map(p=>`<td style="font-family:Orbitron;font-size:.7rem;color:var(--text3)">${u[p]?.item??0}:${u[p]?.texture??0}</td>`).join('')}
+    <td style="font-family:Orbitron;font-size:.7rem;color:var(--text3)">${u.hd||0}</td>
+    <td><div class="action-btns"><button class="btn btn-sm btn-ghost" onclick="editUniformModal(${u.id})">${t('edit')}</button><button class="btn btn-sm btn-danger" onclick="delUniform(${u.id})">X</button></div></td></tr>`;
+  }).join('')}</tbody></table></div>`}`;
+}
+function addUniformModal(){const ranks=D.g('ranks');const parts=['scarf','jackets','shirts','bodyArmor','bags','hands','legs','shoes','decals'];const partLabels=[t('scarf'),t('jackets'),t('shirts'),t('bodyArmor'),t('bags'),t('hands'),t('legs'),t('shoes'),t('decals')];document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px;max-height:85vh;overflow-y:auto"><h2>${t('addUniform')}</h2><form onsubmit="saveUniform(event,document.getElementById('u_rank').value)">
+  <div class="form-group"><label>${lang==='ar'?'صورة اللبس':'Uniform Image'}</label><input type="file" class="form-input" id="u_image" accept="image/*"></div>
+  <div class="form-group"><label>${t('rank')}</label><select class="form-input" id="u_rank">${ranks.filter(r=>r.id!=='pending').map(r=>`<option value="${r.id}">${r.name}</option>`).join('')}</select></div>
+  ${parts.map((p,i)=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><div class="form-group"><label>${partLabels[i]} - Item</label><input type="number" class="form-input" id="u_${p}_item" value="0"></div><div class="form-group"><label>${partLabels[i]} - Texture</label><input type="number" class="form-input" id="u_${p}_tex" value="0"></div></div>`).join('')}
+  <div class="form-group"><label>HD Setting</label><input type="number" class="form-input" id="u_hd" value="0"></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('save')}</button></div></form></div></div>`}
+
+function aoVehicles(){
+  const vehicles=D.g('vehicles'),ranks=D.g('ranks');
+  return `<div class="section-header"><div class="section-title">${t('vehicles')}</div><button class="btn btn-glow btn-sm" onclick="addVehicleModal()">+ ${t('addVehicle')}</button></div>
+  ${vehicles.length===0?`<div class="empty"><div class="e-icon">[V]</div><p>${t('noVehicles')}</p></div>`
+  :`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">${vehicles.map(v=>{
+    const allowedRanks=v.ranks||[];
+    return `<div class="card" style="padding:0;overflow:hidden">
+      ${v.image?`<img src="${v.image}" style="width:100%;height:180px;object-fit:cover">`:''}
+      <div style="padding:16px"><h3 style="margin-bottom:8px;font-size:1.1rem">${v.name}</h3>
+      <div style="font-size:.7rem;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-family:Rajdhani,sans-serif">${lang==='ar'?'الرتب المسموحة':'Allowed Ranks'}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">${allowedRanks.map(rid=>{const r=R(rid);return `<span style="font-size:.7rem;padding:2px 8px;border-radius:4px;background:${r.color}20;color:${r.color}">${r.name}</span>`}).join('')}</div>
+      <div style="margin-top:12px;display:flex;gap:6px"><button class="btn btn-sm btn-ghost" onclick="editVehicleModal(${v.id})">${t('edit')}</button><button class="btn btn-sm btn-danger" onclick="delVehicle(${v.id})">${t('delete')}</button></div></div></div>`;
+  }).join('')}</div>`}`;
+}
+function addVehicleModal(){
+  const ranks=D.g('ranks').filter(r=>r.id!=='pending');
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px;max-height:85vh;overflow-y:auto"><h2>${t('addVehicle')}</h2>
+  <div class="form-group"><label>${t('vehicleName')}</label><input type="text" class="form-input" id="vName" required></div>
+  <div class="form-group"><label>${t('vehicleImage')}</label><input type="file" class="form-input" id="vImage" accept="image/*"></div>
+  <div class="form-group"><label>${t('vehicleRanks')}</label><div id="vRanksList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${ranks.map(r=>`<label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="${r.id}" class="vRank"> ${r.name}</label>`).join('')}</div></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="button" class="btn btn-glow" onclick="saveVehicle(null)">${t('save')}</button></div></div></div>`;
+}
+function saveVehicle(id){
+  const name=document.getElementById('vName')?.value;
+  if(!name){toast(lang==='ar'?'ادخل اسم المركبة':'Enter vehicle name','err');return}
+  const ranks=Array.from(document.querySelectorAll('.vRank:checked')).map(c=>c.value);
+  const fileInput=document.getElementById('vImage');
+  const file=fileInput?.files[0];
+  const vehicles=D.g('vehicles')||[];
+  if(id){
+    const i=vehicles.findIndex(v=>v.id===id);vehicles[i].name=name;vehicles[i].ranks=ranks;
+    if(file){
+      toast(lang==='ar'?'جاري ضغط الصورة...':'Compressing image...','ok');
+      compressImage(file,800,0.6).then(function(img){vehicles[i].image=img;if(D.s('vehicles',vehicles)!==false){toast(t('vehicleSaved'));go('vehicles')}}).catch(function(){toast(lang==='ar'?'خطأ في قراءة الملف':'File read error','err')})
+    }else{if(D.s('vehicles',vehicles)!==false){toast(t('vehicleSaved'));go('vehicles')}}
+  }else{
+    const save=(image)=>{vehicles.push({id:Date.now(),name:name,ranks:ranks,image:image||''});if(D.s('vehicles',vehicles)!==false){toast(t('vehicleSaved'));go('vehicles')}};
+    if(file){
+      toast(lang==='ar'?'جاري ضغط الصورة...':'Compressing image...','ok');
+      compressImage(file,800,0.6).then(save).catch(function(){toast(lang==='ar'?'خطأ في قراءة الملف':'File read error','err')})
+    }else save('');
+  }
+}
+function editVehicleModal(id){
+  const v=D.g('vehicles').find(x=>x.id===id);if(!v)return;
+  const ranks=D.g('ranks').filter(r=>r.id!=='pending');
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px;max-height:85vh;overflow-y:auto"><h2>${t('editVehicle')}</h2>
+  <div class="form-group"><label>${t('vehicleName')}</label><input type="text" class="form-input" id="vName" value="${v.name}"></div>
+  <div class="form-group"><label>${t('vehicleImage')}</label><input type="file" class="form-input" id="vImage" accept="image/*"></div>
+  <div class="form-group"><label>${t('vehicleRanks')}</label><div id="vRanksList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${ranks.map(r=>`<label style="display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox" value="${r.id}" class="vRank" ${(v.ranks||[]).includes(r.id)?'checked':''}> ${r.name}</label>`).join('')}</div></div>
+  <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="button" class="btn btn-glow" onclick="saveVehicle(${id})">${t('save')}</button></div></div></div>`;
+}
+function delVehicle(id){if(!confirm(lang==='ar'?'هل أنت متأكد؟':'Are you sure?'))return;const vehicles=D.g('vehicles').filter(v=>v.id!==id);if(D.s('vehicles',vehicles)===false)return;toast(t('vehicleDeleted'));go('vehicles')}
+
+function aoQuestions(){
+  const questions=D.g('questions')||[];
+  return `<div class="section-header"><div class="section-title">${t('questions')}</div><button class="btn btn-glow btn-sm" onclick="addQuestionModal()">+ ${t('addQuestion')}</button></div>
+  ${questions.length===0?`<div class="empty"><div class="e-icon">[?]</div><p>${lang==='ar'?'لا توجد أسئلة':'No questions yet'}</p></div>`:
+  `<div class="table-wrap"><table><thead><tr><th>#</th><th>${t('questionText')}</th><th>${t('questionType')}</th><th>${lang==='ar'?'الخيارات':'Options'}</th><th>${lang==='ar'?'إجراءات':'Actions'}</th></tr></thead><tbody>${questions.map((q,i)=>`<tr><td>${i+1}</td><td style="font-weight:700">${q.text}</td><td><span class="rank-badge" style="background:${q.type==='choice'?'rgba(102,187,106,.12)':'rgba(79,195,247,.08)'};color:${q.type==='choice'?'var(--success)':'var(--accent)'}">${q.type==='choice'?t('choice'):t('essay')}</span></td><td style="color:var(--text3)">${q.type==='choice'?q.options.join(', '):'-'}</td><td><div class="action-btns"><button class="btn btn-sm btn-ghost" onclick="editQuestionModal(${q.id})">${t('edit')}</button><button class="btn btn-sm btn-danger" onclick="delQuestion(${q.id})">${t('delete')}</button></div></td></tr>`).join('')}</tbody></table></div>`}`;
+}
+
+function addQuestionModal(){
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px"><h2>${t('addQuestion')}</h2>
+  <form onsubmit="addQuestion(event)">
+    <div class="form-group"><label>${t('questionText')}</label><input type="text" class="form-input" id="qText" required></div>
+    <div class="form-group"><label>${t('questionType')}</label><select class="form-input" id="qType" onchange="toggleOptions()">
+      <option value="essay">${t('essay')}</option>
+      <option value="choice">${t('choice')}</option>
+    </select></div>
+    <div id="optsDiv" style="display:none">
+      <div class="form-group"><label>${t('options')}</label><div id="optsList"></div>
+      <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="addOptionField()">+ ${t('addOption')}</button></div>
+    </div>
+    <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('add')}</button></div>
+  </form></div></div>`;
+}
+function toggleOptions(){document.getElementById('optsDiv').style.display=document.getElementById('qType').value==='choice'?'block':'none'}
+let optCount=0;
+function addOptionField(){
+  const d=document.getElementById('optsList');
+  const div=document.createElement('div');
+  div.style.cssText='display:flex;gap:8px;margin-bottom:8px;align-items:center';
+  div.innerHTML=`<input type="text" class="form-input" placeholder="${lang==='ar'?'خيار...':'Option...'}" style="flex:1" required><button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">X</button>`;
+  d.appendChild(div);optCount++;
+}
+function addQuestion(e){
+  e.preventDefault();
+  const questions=D.g('questions')||[];
+  const type=document.getElementById('qType').value;
+  const text=document.getElementById('qText').value;
+  let options=[];
+  if(type==='choice'){
+    const inputs=document.querySelectorAll('#optsList input');
+    options=Array.from(inputs).map(i=>i.value).filter(v=>v.trim());
+    if(options.length<2){toast(lang==='ar'?'أضف خيارين على الأقل':'Add at least 2 options','err');return}
+  }
+  questions.push({id:Date.now(),text,type,options});
+  D.s('questions',questions);
+  document.getElementById('modal').innerHTML='';go('admin');toast(t('questionAdded'));
+}
+
+function editQuestionModal(id){
+  const q=D.g('questions').find(x=>x.id===id);
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:600px"><h2>${t('edit')} ${t('questionText')}</h2>
+  <form onsubmit="saveQuestion(event,${id})">
+    <div class="form-group"><label>${t('questionText')}</label><input type="text" class="form-input" id="qText" value="${q.text}" required></div>
+    <div class="form-group"><label>${t('questionType')}</label><select class="form-input" id="qType" onchange="toggleOptions2()">
+      <option value="essay" ${q.type==='essay'?'selected':''}>${t('essay')}</option>
+      <option value="choice" ${q.type==='choice'?'selected':''}>${t('choice')}</option>
+    </select></div>
+    <div id="optsDiv2" style="display:${q.type==='choice'?'block':'none'}">
+      <div class="form-group"><label>${t('options')}</label><div id="optsList2">${q.options.map(o=>`<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center"><input type="text" class="form-input opts2" value="${o}" style="flex:1" required><button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">X</button></div>`).join('')}</div>
+      <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="addOptionField2()">+ ${t('addOption')}</button></div>
+    </div>
+    <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="submit" class="btn btn-glow">${t('save')}</button></div>
+  </form></div></div>`;
+}
+function toggleOptions2(){document.getElementById('optsDiv2').style.display=document.getElementById('qType').value==='choice'?'block':'none'}
+function addOptionField2(){
+  const d=document.getElementById('optsList2');
+  const div=document.createElement('div');
+  div.style.cssText='display:flex;gap:8px;margin-bottom:8px;align-items:center';
+  div.innerHTML=`<input type="text" class="form-input opts2" placeholder="${lang==='ar'?'خيار...':'Option...'}" style="flex:1" required><button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">X</button>`;
+  d.appendChild(div);
+}
+function saveQuestion(e,id){
+  e.preventDefault();
+  const questions=D.g('questions');
+  const i=questions.findIndex(x=>x.id===id);
+  const type=document.getElementById('qType').value;
+  const text=document.getElementById('qText').value;
+  let options=[];
+  if(type==='choice'){
+    const inputs=document.querySelectorAll('.opts2');
+    options=Array.from(inputs).map(inp=>inp.value).filter(v=>v.trim());
+    if(options.length<2){toast(lang==='ar'?'أضف خيارين على الأقل':'Add at least 2 options','err');return}
+  }
+  questions[i]={...questions[i],text,type,options};
+  D.s('questions',questions);
+  document.getElementById('modal').innerHTML='';go('admin');toast(t('questionSaved'));
+}
+
+function delQuestion(id){
+  if(!confirm(lang==='ar'?'حذف السؤال؟':'Delete question?'))return;
+  D.s('questions',D.g('questions').filter(q=>q.id!==id));go('admin');toast(t('questionDeleted'));
+}
+
+function aoLogs(){
+  const logs=D.g('logs')||[];
+  const logColors={promote:'var(--success)',demote:'var(--warn)',delete:'var(--danger)',edit:'var(--accent)',approve:'var(--success)',reject:'var(--danger)',rank_edit:'var(--gold)',law_add:'var(--accent)',law_delete:'var(--danger)',settings:'var(--text3)',login:'var(--accent2)'};
+  const logIcons={promote:'^',demote:'v',delete:'X',edit:'~',approve:'+',reject:'-',rank_edit:'R',law_add:'L',law_delete:'X',settings:'S',login:'>'};
+  return `<div class="section-header"><div class="section-title">${lang==='ar'?'سجل الإجراءات':'Action Logs'}</div><button class="btn btn-danger btn-sm" onclick="if(confirm('${lang==='ar'?'مسح السجل؟':'Clear logs?'}')){D.s('logs',[]);go('admin')}">${lang==='ar'?'مسح السجل':'Clear Logs'}</button></div>
+  <div class="table-wrap"><table><thead><tr><th>#</th><th>${lang==='ar'?'الإجراء':'Action'}</th><th>${lang==='ar'?'المستخدم':'Target'}</th><th>${lang==='ar'?'التفاصيل':'Details'}</th><th>${lang==='ar'?'بواسطة':'By'}</th><th>${lang==='ar'?'التاريخ':'Date'}</th></tr></thead><tbody>${logs.length?logs.slice(0,100).map((l,i)=>{
+    const actionNames={promote:lang==='ar'?'ترقية':'Promote',demote:lang==='ar'?'تنزيل':'Demote',delete:lang==='ar'?'حذف':'Delete',edit:lang==='ar'?'تعديل':'Edit',approve:lang==='ar'?'موافقة':'Approve',reject:lang==='ar'?'رفض':'Reject',rank_edit:lang==='ar'?'تعديل رتبة':'Rank Edit',law_add:lang==='ar'?'إضافة قانون':'Law Added',law_delete:lang==='ar'?'حذف قانون':'Law Deleted',settings:lang==='ar'?'إعدادات':'Settings',login:lang==='ar'?'دخول':'Login'};
+    return `<tr><td style="color:var(--text3)">${logs.length-i}</td><td><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;background:${logColors[l.action]||'var(--card2)'}22;color:${logColors[l.action]||'var(--text2)'}">${logIcons[l.action]||'?'}</span>${actionNames[l.action]||l.action}</span></td><td><strong>${l.target||'-'}</strong></td><td style="color:var(--text2);font-size:.8rem">${l.detail||'-'}</td><td>${l.by}</td><td style="color:var(--text3);font-size:.75rem">${new Date(l.date).toLocaleString(lang==='ar'?'ar-EG':'en-US')}</td></tr>`
+  }).join(''):`<tr><td colspan="6" class="empty">${lang==='ar'?'لا يوجد سجلات':'No logs yet'}</td></tr>`}</tbody></table></div>`;
+}
+
+function aoSettings(){
+  const appOpen=D.g('appOpen');const s=getStorageUsage();
+  const sColor=s.pct>80?'var(--danger)':s.pct>60?'var(--warn)':'var(--success)';
+  return `<div class="section-header"><div class="section-title">${lang==='ar'?'الإعدادات':'Settings'}</div></div>
+  <div class="card" style="max-width:600px;margin-bottom:20px;border-color:${sColor}"><div class="card-icon" style="color:${sColor};font-size:1rem;font-weight:900;font-family:Orbitron">${s.pct}%</div><h3>${lang==='ar'?'مساحة التخزين':'Storage Usage'}</h3><p style="margin-bottom:8px">${lang==='ar'?'البيانات المحفوظة: ':'Used: '}${(s.used/1024).toFixed(1)}KB / 5MB</p><div style="width:100%;height:8px;background:var(--card2);border-radius:4px;overflow:hidden"><div style="width:${s.pct}%;height:100%;background:${sColor};border-radius:4px;transition:.3s"></div></div></div>
+  <div class="cards-grid" style="max-width:600px">
+  <div class="card" style="border-color:${appOpen?'var(--success)':'var(--danger)'}"><div class="card-icon" style="color:${appOpen?'var(--success)':'var(--danger)'};font-size:1rem;font-weight:900;font-family:Orbitron">${appOpen?'ON':'OFF'}</div><h3>${appOpen?t('openApps'):t('closeApps')}</h3><p>${appOpen?(lang==='ar'?'التقديم مفتوح حالياً':'Applications are open'):(lang==='ar'?'التقديم مغلق حالياً':'Applications are closed')}</p><button class="btn btn-sm ${appOpen?'btn-danger':'btn-success'}" style="margin-top:12px" onclick="toggleApps()">${appOpen?t('closeApps'):t('openApps')}</button></div>
+  <div class="card"><div class="card-icon" style="font-size:1rem;font-weight:900;font-family:Orbitron;color:var(--accent)">R</div><h3>${lang==='ar'?'إعادة تعيين الرتب':'Reset Ranks'}</h3><p>${lang==='ar'?'إعادة جميع الرتب للإعدادات الافتراضية':'Reset all ranks to default'}</p><button class="btn btn-danger btn-sm" style="margin-top:12px" onclick="rstRanks()">${lang==='ar'?'إعادة تعيين':'Reset'}</button></div>
+  <div class="card"><div class="card-icon" style="font-size:1rem;font-weight:900;font-family:Orbitron;color:var(--danger)">X</div><h3>${lang==='ar'?'مسح الطلبات':'Clear Applications'}</h3><p>${lang==='ar'?'حذف جميع الطلبات المعلقة/المرفوضة':'Delete all pending/rejected apps'}</p><button class="btn btn-danger btn-sm" style="margin-top:12px" onclick="clrApps()">${lang==='ar'?'مسح':'Clear'}</button></div>
+  <div class="card" style="border-color:var(--danger)"><div class="card-icon" style="font-size:1rem;font-weight:900;font-family:Orbitron;color:var(--danger)"><img src="assets/LOGO_PNG.png" style="width:28px;height:28px;object-fit:contain;opacity:.8"></div><h3>${lang==='ar'?'حذف كل شيء':'Delete Everything'}</h3><p>${lang==='ar'?'حذف جميع الطلبات والتقارير والاعلانات':'Delete all applications, reports, and announcements'}</p><button class="btn btn-danger btn-sm" style="margin-top:12px" onclick="delAllData()">${lang==='ar'?'حذف الكل':'Delete All'}</button></div>
+  <div class="card"><div class="card-icon" style="font-size:1rem;font-weight:900;font-family:Orbitron;color:var(--warn)">!</div><h3>${lang==='ar'?'إعادة تعيين كل البيانات':'Reset All Data'}</h3><p>${lang==='ar'?'إعادة كل شيء للإعدادات الافتراضية':'Reset everything to default'}</p><button class="btn btn-danger btn-sm" style="margin-top:12px" onclick="rstData()">${lang==='ar'?'إعادة تعيين':'Reset'}</button></div></div>`;
+}
+function rstRanks(){if(!confirm(lang==='ar'?'إعادة تعيين الرتب؟':'Reset ranks?'))return;localStorage.removeItem('mt_ranks');D.init();addLog('settings','Ranks',lang==='ar'?'إعادة تعيين الرتب':'Ranks reset');go('admin');toast(lang==='ar'?'تمت إعادة تعيين الرتب':'Ranks reset!')}
+function toggleApps(){const v=D.g('appOpen');D.s('appOpen',!v);addLog('settings',!v?(lang==='ar'?'فتح التقديم':'Apps Opened'):(lang==='ar'?'إغلاق التقديم':'Apps Closed'),lang==='ar'?'تغيير حالة التقديم':'Toggle applications');go('admin');toast(!v?(lang==='ar'?'تم فتح التقديم':'Apps Opened'):(lang==='ar'?'تم قفل التقديم':'Apps Closed'))}
+function clrApps(){if(!confirm(lang==='ar'?'مسح؟':'Clear?'))return;if(D.s('apps',[])===false)return;addLog('settings','Applications',lang==='ar'?'مسح جميع الطلبات':'All applications cleared');go('admin');toast(lang==='ar'?'تم المسح':'Cleared')}
+function delAllData(){
+  document.getElementById('modal').innerHTML=`<div class="modal-overlay" onclick="clM(event)"><div class="modal" onclick="event.stopPropagation()" style="max-width:420px;text-align:center">
+    <div style="width:60px;height:60px;margin:0 auto 20px;border-radius:50%;overflow:hidden;border:2px solid var(--danger);box-shadow:0 0 30px rgba(248,113,113,.2)"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:cover;opacity:.6;filter:grayscale(1)"></div>
+    <h2 style="color:var(--danger);margin-bottom:8px">${lang==='ar'?'حذف كل شيء':'Delete Everything'}</h2>
+    <p style="color:var(--text3);font-size:.85rem;margin-bottom:20px">${lang==='ar'?'هذا الإجراء لا يمكن التراجع عنه':'This action cannot be undone'}</p>
+    <div class="form-group" style="text-align:right"><label>${lang==='ar'?'أدخل كلمة المرور':'Enter Password'}</label><input type="password" class="form-input" id="delPass" placeholder="${lang==='ar'?'كلمة المرور...':'Password...'}"></div>
+    <div class="modal-actions" style="justify-content:center"><button type="button" class="btn btn-ghost" onclick="document.getElementById('modal').innerHTML=''">${t('cancel')}</button><button type="button" class="btn btn-danger" onclick="confirmDelAll()">${lang==='ar'?'حذف':'Delete'}</button></div>
+  </div></div>`;
+}
+function confirmDelAll(){
+  const pass=document.getElementById('delPass')?.value;
+  if(pass!=='kmhaeslas'){toast(lang==='ar'?'كلمة المرور خاطئة':'Wrong password','err');return}
+  if(D.s('apps',[])===false)return;if(D.s('reports',[])===false)return;if(D.s('anns',[])===false)return;if(D.s('notifs',[])===false)return;
+  document.getElementById('modal').innerHTML='';go('admin');
+  toast(lang==='ar'?'تم حذف كل شيء':'Everything deleted');
+}
+function rstData(){if(!confirm(lang==='ar'?'إعادة تعيين كل شيء؟':'Reset ALL?'))return;localStorage.clear();D.init();su(null);go('home');toast(lang==='ar'?'تمت إعادة التعيين':'Reset!')}
+function expData(){const d={users:D.g('users'),laws:D.g('laws'),apps:D.g('apps'),ranks:D.g('ranks'),anns:D.g('anns')};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='mt_backup_'+new Date().toISOString().split('T')[0]+'.json';a.click();URL.revokeObjectURL(u);toast(lang==='ar'?'تم التصدير':'Exported!')}
+
+function pNeedLogin(){return `<div class="auth-page"><div class="auth-box fade-up" style="text-align:center"><div style="width:60px;height:60px;margin:0 auto 20px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);box-shadow:0 0 30px rgba(56,189,248,.2)"><img src="assets/LOGO_PNG.png" style="width:100%;height:100%;object-fit:cover"></div><h2>${t('loginRequired')}</h2><p class="sub">${t('loginToAccess')}</p><button class="btn btn-glow btn-lg" onclick="go('login')" style="margin-top:16px">${t('login')}</button></div></div>`}
+function pNoAccess(){return `<div class="auth-page"><div class="auth-box fade-up" style="text-align:center"><div style="font-size:4rem;margin-bottom:16px">[!]</div><h2>${lang==='ar'?'غير مصرح':'Unauthorized'}</h2><p class="sub">${lang==='ar'?'ليس لديك صلاحية':'You don\'t have permission'}</p><button class="btn btn-glow btn-lg" onclick="go('home')" style="margin-top:16px">${t('home')}</button></div></div>`}
+
+function pProfile(){
+  const u=cu();const k=R(u.rank);
+  const apps=D.g('apps').filter(a=>a.uid===u.id);
+  return `<div class="section fade-up" style="max-width:700px;margin:0 auto">
+  <div class="section-header"><div class="section-title">${lang==='ar'?'الملف الشخصي':'My Profile'}</div></div>
+  <div class="card" style="text-align:center;padding:30px">
+    <div class="avatar" style="width:80px;height:80px;font-size:2rem;margin:0 auto 16px">${u.name.charAt(0)}</div>
+    <h2 style="margin-bottom:4px">${u.name}</h2>
+    <div style="color:var(--accent);font-size:.9rem;margin-bottom:4px">${k.name}</div>
+    <div style="color:var(--text3);font-size:.8rem">${u.email}</div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3 style="margin-bottom:16px;font-size:1rem">${lang==='ar'?'تعديل البيانات':'Edit Profile'}</h3>
+    <form onsubmit="saveProfile(event)">
+      <div class="form-group"><label>${t('name')}</label><input type="text" class="form-input" id="pName" value="${u.name}" required></div>
+      <div class="form-group"><label>${t('email')}</label><input type="email" class="form-input" id="pEmail" value="${u.email}" required></div>
+      <div class="form-group"><label>${t('discord')}</label><input type="text" class="form-input" id="pDiscord" value="${u.discord||''}"></div>
+      <div class="form-group"><label>${t('callSign')}</label><input type="text" class="form-input" id="pCS" value="${u.callSign||''}"></div>
+      <div style="border-top:1px solid var(--border);margin:16px 0;padding-top:16px">
+        <h4 style="font-size:.9rem;margin-bottom:12px;color:var(--text2)">${lang==='ar'?'تغيير كلمة المرور':'Change Password'}</h4>
+        <div class="form-group"><label>${lang==='ar'?'كلمة المرور الحالية':'Current Password'}</label><input type="password" class="form-input" id="pOldPass"></div>
+        <div class="form-group"><label>${lang==='ar'?'كلمة المرور الجديدة':'New Password'}</label><input type="password" class="form-input" id="pNewPass"></div>
+        <div class="form-group"><label>${lang==='ar'?'تأكيد كلمة المرور':'Confirm Password'}</label><input type="password" class="form-input" id="pConfirmPass"></div>
+      </div>
+      <button type="submit" class="btn btn-glow btn-lg" style="width:100%">${t('save')}</button>
+    </form>
+  </div>
+  ${apps.length>0?`<div class="card" style="margin-top:20px">
+    <h3 style="margin-bottom:16px;font-size:1rem">${t('yourApps')}</h3>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>${lang==='ar'?'الحالة':'Status'}</th><th>${lang==='ar'?'التاريخ':'Date'}</th></tr></thead><tbody>${apps.map(a=>`<tr><td>#${a.id}</td><td><span class="status-badge s-${a.status==='pending'?'pending':a.status==='ok'?'active':'rejected'}">${a.status==='pending'?t('pending'):a.status==='ok'?t('approved'):t('rejected')}</span></td><td>${a.date}</td></tr>`).join('')}</tbody></table></div>
+  </div>`:''}
+  </div>`;
+}
+
+function saveProfile(e){
+  e.preventDefault();
+  const u=cu();if(!u){toast(lang==='ar'?'سجّل دخول أولاً':'Login first','err');return}
+  const users=D.g('users');const i=users.findIndex(x=>x.id===u.id);if(i===-1)return;
+  const name=document.getElementById('pName').value.trim();
+  const email=document.getElementById('pEmail').value.trim();
+  const discord=document.getElementById('pDiscord').value.trim();
+  const cs=document.getElementById('pCS').value.trim();
+  const oldPass=document.getElementById('pOldPass').value;
+  const newPass=document.getElementById('pNewPass').value;
+  const confirmPass=document.getElementById('pConfirmPass').value;
+  if(!name){toast(lang==='ar'?'الاسم مطلوب':'Name required','err');return}
+  if(!email){toast(lang==='ar'?'البريد مطلوب':'Email required','err');return}
+  if(email!==u.email&&users.find(x=>x.email===email)){toast(lang==='ar'?'البريد مستخدم':'Email taken','err');return}
+  if(newPass){
+    if(oldPass!==u.pass){toast(lang==='ar'?'كلمة المرور الحالية خاطئة':'Wrong current password','err');return}
+    if(newPass!==confirmPass){toast(lang==='ar'?'كلمتا المرور غير متطابقتين':'Passwords don\'t match','err');return}
+    users[i].pass=newPass;
+  }
+  users[i].name=name;users[i].email=email;users[i].discord=discord;users[i].callSign=cs;
+  if(D.s('users',users)===false)return;
+  const updated=users[i];D.s('cu',updated);
+  go('profile');toast(lang==='ar'?'تم الحفظ':'Saved');
+}
+
+nav();page();setTimeout(checkStorage,2000);
+</script>
+</body>
+</html>
